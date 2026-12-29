@@ -1,0 +1,134 @@
+/* Things you can walk into, and things that move. */
+.win,.door{padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.door{background:linear-gradient(color-mix(in oklab,var(--glow) 70%,#fff),var(--glow))}
+.door img{transform-origin:0 50%}[dir=rtl] .door img{transform-origin:100% 50%}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.txt .go .btn{margin:0;white-space:nowrap}
+
+/* depth: --tx and --ty run from -1 to 1 */
+.scene{--tx:0;--ty:0}
+.far{translate:calc(var(--tx)*14px) calc(var(--ty)*5px)}
+.sky{translate:calc(var(--tx)*8px) 0;inset-inline:-10px}
+.kite{translate:calc(var(--tx)*-26px) calc(var(--ty)*-16px)}
+.txt{translate:calc(var(--tx)*-7px) calc(var(--ty)*-4px)}
+.intro h1{translate:calc(var(--tx)*-9px) calc(var(--ty)*-5px)}
+.track .shell{transform-style:preserve-3d;transform-origin:50% 100%;transform:perspective(190cqw) rotateY(calc(var(--tx)*5deg)) rotateX(calc(var(--ty)*-1.2deg))}
+.track .sign{transform:translateZ(2.5cqw)}.track .awn{transform:translateZ(3cqw)}.track .emb{transform:translateZ(6cqw)}
+
+/* neon drawings */
+.emb{position:absolute;z-index:3;top:13.6cqw;left:50%;width:18cqw;height:18cqw;margin-left:-9cqw;fill:none;stroke:var(--off);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;overflow:visible;transition:stroke .3s}
+.track .upper i:nth-child(3){visibility:hidden}
+.lit .emb,.plate .emb{stroke:color-mix(in oklab,var(--glow),#fff 45%);filter:drop-shadow(0 0 .5cqw var(--glow)) drop-shadow(0 0 2.2cqw var(--glow))}
+.board .emb{top:-5cqw}
+.emb.pharmacy{animation:spin 7s linear infinite}
+.emb.store{transform-origin:50% 12%;animation:swing 3.4s ease-in-out infinite alternate}
+.emb.sanabel{transform-origin:50% 100%;animation:swing 4.2s ease-in-out infinite alternate}
+.emb.map path:last-child{transform-origin:50% 42%;animation:burn 1.3s ease-in-out infinite alternate}
+@keyframes spin{0%,45%{transform:translateZ(6cqw) rotateY(0)}100%{transform:translateZ(6cqw) rotateY(360deg)}}
+@keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes burn{0%{scale:1 1}40%{scale:.88 1.08}100%{scale:1.05 .94}}
+[data-theme=light] .emb,[data-theme=light] .plate .emb{stroke:var(--c);filter:none;stroke-width:2.8}
+
+/* wet road: the sign hangs upside down in it */
+.mirror{position:absolute;inset:100% 0 auto;height:var(--road);overflow:hidden;display:flex;justify-content:center;font-size:8.4cqw;line-height:1.3;white-space:nowrap;color:var(--glow);opacity:0;transition:opacity .4s;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 25%,#0000 92%);mask:linear-gradient(#0000,#000 25%,#0000 92%)}
+.mirror{transform:scaleY(-1);-webkit-mask:linear-gradient(#0000 8%,#000 75%,#0000);mask:linear-gradient(#0000 8%,#000 75%,#0000);align-items:flex-end;padding-bottom:1.5cqw;filter:blur(.45cqw)}
+.lit .mirror{opacity:.62;animation:ripple 2.6s ease-in-out infinite alternate}
+.lit .pool{animation:ripple2 3.1s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:scaleY(-1.12) skewX(2.5deg)}}
+@keyframes ripple2{from{opacity:.75}to{opacity:1;scale:1.03 1}}
+[data-theme=light] .mirror{display:none}[data-theme=light] .pool{animation:none}
+
+/* people, the cat, the taxi, the rain */
+.life,.rain{position:absolute;inset:0;pointer-events:none}
+.life{z-index:2;overflow:hidden}.rain{z-index:2;width:100%;height:100%}
+.life .taxi{display:none}
+.life svg{position:absolute;left:0;overflow:visible;will-change:transform;color:#25252c;fill:currentColor}
+.who,.cat{stroke:#ffffff26;stroke-width:.8;paint-order:stroke}
+[data-theme=light] .life svg{color:#3b3a40}
+.leg.f{animation:walk 1s linear infinite}.leg.b{animation:walk 1s linear -.5s infinite}
+.leg.f .shin{animation:shin 1s linear infinite}.leg.b .shin{animation:shin 1s linear -.5s infinite}
+.arm.f{animation:walk 1s linear -.5s infinite}.arm.b{animation:walk 1s linear infinite}
+.kid :is(.leg,.arm,.shin){animation-duration:.66s!important}
+.step.f{animation:step 1s ease-in-out infinite}.step.b{animation:step 1s ease-in-out -.5s infinite}
+@keyframes walk{0%,100%{rotate:-22deg}50%{rotate:22deg}}
+@keyframes shin{0%,50%,100%{rotate:4deg}75%{rotate:38deg}}
+@keyframes step{0%,100%{translate:-5px 0}50%{translate:5px 0}75%{translate:0 -3px}}
+.paw.f{animation:walk .5s linear infinite}.paw.b{animation:walk .5s linear -.25s infinite}
+.cat .tail{animation:swing 1.2s ease-in-out infinite alternate}.cat .eye{fill:#ffd45e;stroke:none}
+.taxi .body{fill:#c98a12}.taxi .glass{fill:#17171b}.taxi .lampbox{fill:#ffe9b8}.taxi .seam{stroke:#0004;stroke-width:1.5;fill:none}
+.taxi .wheel{fill:#08080a;stroke:#6b6b73;stroke-width:2.5;animation:roll .7s linear infinite}.taxi .head{fill:#fff3cf}.taxi .rear{fill:#ff3b30}
+.taxi .beam{fill:#ffe9b01f}
+[data-theme=light] .taxi .beam{display:none}[data-theme=light] .taxi .body{fill:#ffb020}
+@keyframes roll{to{rotate:360deg}}
+
+/* the poster wall */
+.paste{position:relative;padding:14.5cqw 3cqw 5cqw;border-top:2.2cqw solid var(--trim);background:repeating-linear-gradient(90deg,#0000 0 24.6cqw,#0003 24.6cqw 25cqw),radial-gradient(70% 90% at 50% 0,#0000,#0005),var(--wal);transition:background .4s}
+.lit .paste{background:repeating-linear-gradient(90deg,#0000 0 24.6cqw,#0003 24.6cqw 25cqw),radial-gradient(75% 100% at 50% 0,#ffcf8a4d,#0000 75%),var(--wal)}
+.tag{position:absolute;top:0;inset-inline-start:5cqw;font:400 11.5cqw/1.25 Second,serif;color:#ff5a1f;rotate:-3deg;opacity:.92}
+.sheets{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw 2cqw;align-items:center}
+.sheets button{border:0;padding:0;background:none;rotate:var(--r);box-shadow:0 .4cqw 1.4cqw #0008;transition:rotate .25s,scale .25s}
+.sheets button:hover{rotate:0deg;scale:1.06;z-index:2}
+.sheets img{display:block;width:100%;aspect-ratio:.86;object-fit:cover;object-position:top;filter:brightness(.35);transition:filter .5s;clip-path:polygon(0 1%,38% 0,100% .6%,99.4% 52%,100% 100%,61% 99.2%,0 100%,.7% 40%)}
+.lit .sheets img,[data-theme=light] .sheets img{filter:none}
+[data-theme=light] .paste,[data-theme=light] .lit .paste{background:repeating-linear-gradient(90deg,#0000 0 24.6cqw,#0000001a 24.6cqw 25cqw),var(--wal)}
+#big{overflow:visible}#big[open]{display:flex;align-items:center;gap:14px}
+#prev,#next{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#17171b;display:grid;place-items:center}
+#prev::before,#next::before{content:"";width:11px;height:11px;border:solid #fff;border-width:2px 2px 0 0;transform:rotate(45deg)}
+[dir=ltr] #prev::before,[dir=rtl] #next::before{transform:rotate(-135deg)}
+#big img{max-width:min(86vw,900px);max-height:84svh;border-radius:8px}
+#close{background:#17171b;color:#fff;border:1px solid #ffffff40}
+@media(max-width:760px){#big[open]{flex-wrap:wrap;justify-content:center;width:92vw}#big img{order:-1;max-height:72svh;max-width:92vw}}
+
+/* inside a shop */
+#room{--glow:color-mix(in oklab,var(--c),#fff 18%);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto;color:var(--fg);background:radial-gradient(90vw 70svh at 50% -10%,color-mix(in oklab,var(--glow) 34%,transparent),transparent),var(--bg)}
+@supports(color:oklch(from red l c h)){#room{--glow:oklch(from var(--c) .74 max(c,.16) h)}}
+[data-theme=light] #room{background:radial-gradient(90vw 60svh at 50% -10%,color-mix(in oklab,var(--c) 20%,transparent),transparent),var(--bg)}
+#room[open]{animation:come .45s ease-out}
+@keyframes come{from{opacity:0;scale:.94}}
+#room::backdrop{background:var(--bg)}
+.bar{position:sticky;top:0;z-index:3;width:min(1180px,100% - 32px);margin-inline:auto;padding-block:14px;height:0}
+.bar .btn{background:color-mix(in oklab,var(--bg2) 90%,transparent)}
+.inside{width:min(1080px,100% - 40px);margin-inline:auto;padding-block:88px 72px}
+.inside header{all:unset;display:block;text-align:center}
+.inside header p{color:var(--dim);margin-top:14px}
+.plate{display:inline-flex;align-items:center;gap:22px;container-type:normal;border:3px solid color-mix(in oklab,var(--glow),#fff 45%);border-radius:18px;padding:14px 34px;background:#0b0b0d;box-shadow:0 0 26px var(--glow),inset 0 0 20px color-mix(in oklab,var(--glow) 60%,transparent)}
+.plate h2{font:inherit;font-size:clamp(38px,6vw,76px)!important;line-height:1.25!important;color:color-mix(in oklab,var(--glow),#fff 72%);text-shadow:0 0 5px var(--glow),0 0 18px var(--glow),0 0 40px var(--glow)}
+.plate .emb{position:static;margin:0;width:clamp(40px,5.5vw,68px);height:auto;filter:drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 12px var(--glow))}
+[data-theme=light] .plate{background:var(--c);border-color:#fff9;box-shadow:none}[data-theme=light] .plate h2{color:#fff;text-shadow:none}[data-theme=light] .plate .emb{stroke:#fff}
+.inside figure{margin:0;border:6px solid #08080a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 80px -10px color-mix(in oklab,var(--glow) 45%,transparent)}
+.inside figure img{display:block;width:100%}
+.show{margin-top:44px}
+.tell{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 72px;margin-top:64px}
+.tell h3{margin:0 0 12px;font-size:26px;font-weight:700}
+.tell p{color:var(--dim);font-size:18px}
+.tell li{padding-block:13px;border-bottom:1px solid var(--line)}.tell li:first-child{padding-top:4px}
+.phones{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,4vw,48px);margin-top:64px}
+.phones figure{width:min(300px,46%);border-radius:30px}
+.phones figure:nth-child(2){margin-top:56px}
+.out{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:72px}
+@media(max-width:760px){.tell{grid-template-columns:minmax(0,1fr);margin-top:44px}.inside{padding-block:84px 48px}.plate{padding:10px 22px;gap:14px}.show{margin-top:30px}.phones{margin-top:44px}}
+
+/* the opening */
+.open{display:none}
+.opening .open{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#08080a;transition:background .7s}
+.opening .open svg{width:min(34vw,190px);overflow:visible;filter:drop-shadow(0 0 10px #ffb020aa);transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.opening .open path{stroke-dasharray:1;stroke-dashoffset:1;animation:ink .8s .15s ease-in-out forwards}
+.opening .open path:nth-child(2){animation-delay:.75s;animation-duration:.4s}.opening .open path:nth-child(3){animation-delay:.95s;animation-duration:.4s}.opening .open path:nth-child(4){animation-delay:1.15s;animation-duration:.6s}
+@keyframes ink{to{stroke-dashoffset:0}}
+.opening{overflow:hidden}
+.opened .open{background:#08080a00}.opened .open path{animation-duration:0s;animation-delay:0s}
+.opening .kite,.opening header,.opening .intro{opacity:0!important}
+.opened header,.opened .intro{opacity:1!important;transition:opacity .6s .25s}
+
+.calm :is(.life,.rain,.mirror,.open){display:none}.calm .track .shell{transform:none}
+@media(max-aspect-ratio:1/1){.go{margin-top:12px;gap:8px}.txt .go .btn{padding-inline:18px;font-size:15px}.txt .go .btn:not(.line) svg{margin-inline-end:-10px}
+ .hoard .bld{width:min(94vw,56svh)}}
+@media(max-aspect-ratio:1/1) and (max-height:680px){.board .emb{top:3cqw;width:11cqw;height:11cqw;margin-left:-5.5cqw}}
+
+.btn{border:0}.num b{flex:none}
+.track{z-index:1}
+.scene{isolation:isolate}
+/* flat tilt here: inside a 3D scene the hovered poster stops receiving clicks */
+.hoard .shell{transform-style:flat!important}
+.weak :is(.mirror,.pool,.emb){animation:none!important}
+.txt .btn.line{background:color-mix(in oklab,var(--bg) 78%,transparent)}
+@supports(overflow:clip){.scene{overflow:clip}}

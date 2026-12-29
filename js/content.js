@@ -14,6 +14,12 @@ const TEXT = {
   postersTitle: ['حيطة جمرة', 'The Jamra wall'],
   postersText: ['بوسترات من حملة «كذبة التسويق الرقمي» اللي اشتغلناها بفريق جمرة. اكبس على أي بوستر لتكبّره.', 'Posters from “The Digital Marketing Lie”, a campaign we made as the Jamra team. Tap a poster to enlarge it.'],
   poster: ['بوستر', 'Poster'],
+  enter: ['ادخل المحل', 'Step inside'],
+  leave: ['ارجع للشارع', 'Back to the street'],
+  nextShop: ['المحل الجاي', 'Next shop'],
+  why: ['ليش انعمل', 'Why it was made'],
+  does: ['شو بيعمل', 'What it does'],
+  browse: ['قلّب البوسترات', 'Browse the posters'],
   prev: ['السابق', 'Previous'],
   next: ['التالي', 'Next'],
   close: ['إغلاق', 'Close'],
@@ -81,3 +87,56 @@ const BAND = [
   [['تطبيقات', 'Apps'], ['مواقع', 'Websites'], ['متاجر', 'Stores'], ['أنظمة بيع', 'Point of sale']],
   [['بدون نت', 'Works offline'], ['تصميم', 'Design'], ['أندرويد', 'Android'], ['لوحات تحكم', 'Dashboards']],
 ];
+
+// What you read after walking into a shop: why it was needed, what it does, and which pictures hang inside.
+const ROOMS = {
+  pharmacy: {
+    why: ['الصيدلية فيها أصناف كثيرة، وكل صنف إله أكثر من دفعة وتاريخ صلاحية. والنت بيقطع. فكان لازم كل إشي يشتغل من الجهاز نفسه.', 'A pharmacy holds many items, and every item has several batches with different expiry dates. The internet also drops. So everything had to run on the device itself.'],
+    does: [
+      ['بيع سريع بالبحث بالاسم أو بمسح الباركود بالكاميرا.', 'Fast sales by searching a name or scanning a barcode with the camera.'],
+      ['كل دفعة إلها كميتها وتاريخ صلاحيتها، وفي تنبيهات للنواقص والصلاحية.', 'Every batch has its own quantity and expiry date, with alerts for low stock and expiry.'],
+      ['حسابات الموردين والديون بمكان واحد.', 'Suppliers and debts in one place.'],
+      ['البيانات محفوظة على الجهاز، فالبيع ما بيوقف لما يقطع النت.', 'Data lives on the device, so sales never stop when the connection does.'],
+    ],
+    pics: ["pharmacy-1", "pharmacy-2", "pharmacy-3"],
+  },
+  store: {
+    why: ['محل ملابس بده يعرف شو عنده، وشو باع، وقديش ربح فعلاً. مش بس قديش دخل عالصندوق.', 'A clothing shop needs to know what it has, what it sold, and what it really earned. Not only what went into the drawer.'],
+    does: [
+      ['نقطة بيع بمسح الباركود، وفاتورة لكل عملية.', 'Point of sale with barcode scanning and an invoice for every sale.'],
+      ['الربح محسوب من تكلفة الشراء لكل قطعة.', 'Profit worked out from what each item cost to buy.'],
+      ['تقارير لليوم والأسبوع والشهر، وبتطلع PDF.', 'Reports by day, week and month, exported as PDF.'],
+      ['نسخة احتياطية على Google Drive صاحب المحل، وبيانات المحل ما بتمر على سيرفري.', 'Backups go to the owner’s own Google Drive. The shop’s data never passes through my server.'],
+    ],
+    pics: ["store-1", "store-2", "store-3"],
+  },
+  beauty: {
+    why: ['المتجر بيبيع من أكثر من محل مورّد، وكل محل أسعاره وبضاعته بتتغير. فكان لازم المحل نفسه هو اللي يحدّث.', 'The store sells from several supplier shops, and each one’s prices and stock keep changing. So the shops had to do the updating themselves.'],
+    does: [
+      ['كل محل بيدخل باسمه، وبيعدّل أسعاره وتوفّر بضاعته بس.', 'Each shop logs in and can change only its own prices and stock.'],
+      ['الموقع بياخد أرخص سعر متوفر لحاله، بدون ما حدا يكتبه.', 'The site picks the cheapest available price by itself.'],
+      ['الحماية مكتوبة جوا قاعدة البيانات نفسها، مش بس بالشاشة.', 'The security rules live in the database itself, not only on the screen.'],
+      ['نسخة احتياطية تلقائية كل ليلة.', 'An automatic backup every night.'],
+    ],
+    pics: ["beauty-w", "beauty-d"],
+  },
+  sanabel: {
+    why: ['الأوراق والواجبات محتاجة مكان واحد مرتب لكل صف، والطالب مش دايماً عنده نت.', 'Worksheets and homework need one tidy place for every class, and students do not always have internet.'],
+    does: [
+      ['صفحة لكل صف: واجبات بموعد تسليم، وأوراق عمل، وصور.', 'A page for every class: homework with due dates, worksheets and photos.'],
+      ['الورقة اللي انفتحت مرة بتنحفظ على الجهاز وبتفتح بدون نت.', 'A sheet opened once is saved on the device and opens offline.'],
+      ['إعلانات للمدرسة أو لصف واحد، مع إشعارات.', 'News for the whole school or one class, with notifications.'],
+      ['بطاقة عضوية لكل طالب ومعلم.', 'A membership card for every student and teacher.'],
+    ],
+    pics: ["sanabel-1", "sanabel-2", "sanabel-3"],
+  },
+  map: {
+    why: ['حملة الـ16 يوم ضد العنف ضد المرأة كانت بدها إشي الناس تشارك فيه، مش بس تتفرج عليه.', 'The 16 Days campaign against violence against women needed something people could take part in, not only look at.'],
+    does: [
+      ['خريطة غزة مقسومة لـ1200 قطعة، والضو بيكبر من النص لبرا.', 'The map of Gaza is cut into 1,200 pieces, and the light grows from the middle out.'],
+      ['كل واحد قال «أنا معها» بصوته ضوّى جزء، والكل شافه بنفس اللحظة.', 'Each person who said “I’m with her” aloud lit a part, and everyone saw it at the same moment.'],
+      ['لوحة تحكم محمية فيها الأرقام وتوقع آخر الحملة.', 'A protected dashboard with the numbers and a forecast for the end of the campaign.'],
+    ],
+    pics: ["map-w"],
+  },
+};

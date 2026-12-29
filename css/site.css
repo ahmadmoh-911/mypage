@@ -135,21 +135,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .calm .txt{position:static;transform:none;width:auto;opacity:1;visibility:visible}
 @media(max-width:760px){.calm .stop{grid-template-columns:minmax(0,1fr)}}
 
-/* posters */
-#posters{background:var(--red);color:#fff;padding-block:96px 80px}
-.head{display:grid;grid-template-columns:1fr minmax(0,30em) auto;gap:16px 48px;align-items:end}
-#posters h2,#about h2,#contact h2{font-size:clamp(52px,8vw,112px)}
-.arrows{display:flex;gap:10px}
-.arrows button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
-.arrows button::before{content:"";width:12px;height:12px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(-135deg)}
-.arrows #next::before{transform:rotate(45deg)}
-[dir=rtl] .arrows #prev::before{transform:rotate(45deg)}[dir=rtl] .arrows #next::before{transform:rotate(-135deg)}
-.wall{display:flex;align-items:center;gap:30px;overflow-x:auto;scroll-snap-type:x proximity;padding:44px max(20px,calc(50vw - 620px));scrollbar-width:none}
-.wall::-webkit-scrollbar{display:none}
-.wall button{flex:none;height:min(58svh,500px);padding:10px;background:#fff;border:0;scroll-snap-align:center;rotate:var(--r);box-shadow:0 14px 30px #5b101855;transition:rotate .25s,translate .25s}
-.wall button:hover{rotate:0deg;translate:0 -8px}
-.wall img{display:block;height:100%;width:auto}
-@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.wall button{height:min(56svh,420px)}#posters{padding-block:64px 40px}}
+/* posters, enlarged */
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none}
 dialog::backdrop{background:#120d33e8}
 dialog img{display:block;max-width:92vw;max-height:88svh}

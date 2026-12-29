@@ -85,12 +85,7 @@ header nav a{color:var(--dim)}header nav a:hover{color:var(--fg);text-decoration
 .band span:nth-child(even){color:var(--bg);-webkit-text-stroke:3px color-mix(in oklab,var(--fg) 45%,var(--bg));paint-order:stroke fill}
 
 /* sections */
-#posters{background:var(--bg);color:var(--fg);padding-block:72px 90px}
-#posters h2,#about h2,#contact h2{font-size:clamp(46px,6.6vw,96px)}
-.head p{color:var(--dim)}
-.arrows button{background:none;border:1px solid var(--line)}.arrows button::before{border-color:var(--fg);border-width:2px 2px 0 0}
-.wall button{padding:0;background:none;rotate:0deg;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.wall{gap:20px}
+#about h2,#contact h2{font-size:clamp(46px,6.6vw,96px)}
 #about{background:var(--bg);color:var(--fg);border-top:1px solid var(--line)}
 .story p{color:var(--dim)}.story p:first-child{color:var(--fg);font-weight:400}
 dt{color:var(--dim);font-size:14px}dl div{border-bottom:1px solid var(--line)}
@@ -156,13 +151,10 @@ dialog::backdrop{background:#08080aee}
 
 /* fits */
 .txt{width:min(29vw,540px)}
-.head{grid-template-columns:auto minmax(0,28em) auto;justify-content:space-between}
 [dir=rtl] #contact h2{padding-bottom:.1em}
 .sig{font-size:min(13.4vw,260px)}[dir=rtl] .sig{font-size:min(16vw,300px)}
-@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){header nav{display:none}}
+@media(max-width:900px){@media(max-width:520px){header nav{display:none}}
 @media(max-aspect-ratio:1/1){.txt{width:auto;top:calc(78px + var(--road))}[dir=rtl] .intro h1{padding-bottom:.2em!important}.intro p{margin-top:12px}}
 .num b{white-space:nowrap}
 .sig{font-size:min(12vw,240px)}[dir=rtl] .sig{font-size:min(13vw,260px)}
-@media(min-width:901px){.head h2{white-space:nowrap}}
 @media(max-aspect-ratio:1/1) and (max-height:680px){.stop .roof{visibility:hidden}}

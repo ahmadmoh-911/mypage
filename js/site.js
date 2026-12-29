@@ -25,21 +25,39 @@ const roof = (k) => `<svg class="roof" viewBox="0 0 100 26" preserveAspectRatio=
 const uppers = (s) => [0, 1, 2, 3, 4].map((k) => `<i class="${(s * 7 + k * 5) % 3 === 0 ? 'on' : ''} ${(s + k) % 4 === 1 ? 'ac' : ''}"></i>`).join('');
 const lamp = '<svg class="lamp" viewBox="0 0 60 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M30 300V24q0-14 14-14h8" fill="none" stroke="#2a1d57" stroke-width="6"/><path d="M40 12h20l-4 9H44z" fill="#ffe7a8"/><circle cx="50" cy="22" r="26" fill="#ffd166" opacity=".28"/></svg>';
 
+// one neon drawing per shop
+const EMBLEMS = {
+  pharmacy: '<path d="M18 4h12v14h14v12H30v14H18V30H4V18h14z"/><path d="M24 11v26M11 24h26" opacity=".55"/>',
+  store: '<path d="M24 17c0-4 5-4 5-8a5 5 0 0 0-10 0"/><path d="M24 17 4 32q-2 5 3 5h34q5 0 3-5z"/>',
+  beauty: '<path d="M16 24h16v19H16zM18 24v-6h12v6M20 18V9l8-5v14"/><path d="M16 31h16" opacity=".55"/>',
+  sanabel: '<path d="M24 45V12"/><path d="M24 12q-5-4 0-9 5 5 0 9M24 21q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9M24 31q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9"/>',
+  map: '<path d="M18 44V24h12v20zM24 24v-4"/><path d="M24 20q-8-6 0-16 8 10 0 16z"/>',
+};
+const emblem = (id) => `<svg class="emb ${id}" viewBox="0 0 48 48" aria-hidden="true">${EMBLEMS[id]}</svg>`;
+
 function shop(p, i) {
   const pic = (k, alt) => `<img src="img/${p.id}-${k}.webp" alt="${alt}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`;
-  const a = p.link ? `a href="${p.link}" target="_blank" rel="noopener" tabindex="-1"` : 'span';
-  const z = p.link ? 'a' : 'span';
-  const win = pic('w', t(p.title));
-  const door = p.id === 'map' ? '' : `<${a} class="door">${pic('d', '')}</${z}>`;
-  return `<article class="stop ${p.id === 'map' ? 'board' : ''}" style="--i:${i};--c:${p.color};--wall:${p.wall}">
+  const into = `button type="button" data-in="${p.id}" tabindex="-1" aria-label="${t(TEXT.enter)}: ${t(p.title)}"`;
+  const board = p.id === 'map';
+  return `<article class="stop ${board ? 'board' : ''}" style="--i:${i};--c:${p.color};--wall:${p.wall}">
     ${lamp}
-    <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>
-      <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${p.id === 'map' ? '<div style="height:5cqw"></div>' : '<div class="awn"></div>'}
-      <div class="front"><${a} class="win">${win}</${z}>${door}</div></div><div class="pool"></div></div>
+    <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>${emblem(p.id)}
+      <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${board ? '<div style="height:5cqw"></div>' : '<div class="awn"></div>'}
+      <div class="front"><${into} class="win">${pic('w', t(p.title))}</button>${board ? '' : `<${into} class="door">${pic('d', '')}</button>`}</div></div>
+      <div class="pool"></div><div class="mirror" aria-hidden="true" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div></div>
     <div class="txt"><p class="num"><b dir="ltr">${i + 1} / ${PROJECTS.length}</b>${t(p.who)}</p><h2>${t(p.title)}</h2><p class="what">${t(p.text)}</p><p class="tech">${p.tech.split(', ').map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>
-      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}${ARROW}</a>` : ''}</div>
+      <div class="go"><button type="button" class="btn" data-in="${p.id}">${t(TEXT.enter)}${ARROW}</button><a class="btn line" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}</a></div></div>
   </article>`;
 }
+
+// the last stop: a concrete wall with the Jamra posters pasted on it
+const TILT = [-3, 1.500, -1.200, 2.600, 2, -2.200, 1.400, -1.600];
+const posterWall = (i) => `<article class="stop hoard" style="--i:${i};--c:#ff5a1f;--wall:#777">
+    ${lamp}
+    <div class="bld"><div class="shell"><div class="paste"><span class="tag">${t(['جمرة', 'Jamra'])}</span>
+      <div class="sheets">${TILT.map((r, k) => `<button type="button" data-poster="${k}" style="--r:${r}deg"><img src="img/jamra-${k + 1}.webp" alt="${t(TEXT.poster)} ${k + 1}" loading="lazy" decoding="async"></button>`).join('')}</div></div></div><div class="pool"></div></div>
+    <div class="txt"><h2>${two(t(TEXT.postersTitle))}</h2><p class="what">${t(TEXT.postersText)}</p><div class="go"><button type="button" class="btn" data-poster="0">${t(TEXT.browse)}${ARROW}</button></div></div>
+  </article>`;
 
 // far rooftops, drawn once from a fixed list so they never jump
 function skyline() {
@@ -65,16 +83,16 @@ function render() {
   $('theme').setAttribute('aria-label', t(TEXT.theme[theme]));
   $('lang').textContent = L ? 'العربية' : 'English';
   $('lang').lang = L ? 'ar' : 'en';
-  $('track').innerHTML = PROJECTS.map(shop).join('');
+  $('track').innerHTML = PROJECTS.map(shop).join('') + posterWall(PROJECTS.length);
   $('stops').setAttribute('aria-label', t(TEXT.stops));
-  $('stops').innerHTML = PROJECTS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${t(p.title)}" title="${t(p.title)}"></button>`).join('');
-  $('wall').innerHTML = Array.from({ length: 8 }, (_, k) => `<button type="button" style="--r:${[-2, 1.5, -1, 2.2, -1.6, 1, -2.4, 1.8][k]}deg"><img src="img/jamra-${k + 1}.webp" alt="${t(TEXT.poster)} ${k + 1}" loading="lazy"></button>`).join('');
+  $('stops').innerHTML = [...PROJECTS, { title: TEXT.postersTitle }].map((p, i) => `<button type="button" data-i="${i}" aria-label="${t(p.title)}" title="${t(p.title)}"></button>`).join('');
   $('story').innerHTML = STORY.map((s) => `<p>${t(s)}</p>`).join('');
   $('facts').innerHTML = FACTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('');
   $('tools').innerHTML = TOOLS.map(([a, b]) => `<li><b>${t(a)}</b><span ${Array.isArray(b) ? '' : 'dir="ltr"'}>${t(b)}</span></li>`).join('');
   $('empty').innerHTML = `<div class="shell" style="--c:#2ec4b6;--wall:#a183c4">${roof('laundry')}<div class="upper">${uppers(2)}</div><div class="sign" style="font-family:Lalezar">${t(TEXT.emptySign)}</div><div class="awn"></div><div class="front"><span class="win"><svg viewBox="0 0 120 200"><path d="M60 4 104 44 60 98 16 44Z" fill="#ffd166"/><path d="M60 4 104 44H60Z" fill="#e8505b"/><path d="M60 98 16 44h44Z" fill="#2ec4b6"/><path d="M60 98C40 120 82 134 58 156S66 186 52 198" fill="none" stroke="#2a1d57" stroke-width="2"/></svg></span><span class="door"><div class="wood"></div></span></div></div>`;
   for (const k of ['prev', 'next']) $(k).setAttribute('aria-label', t(TEXT[k]));
   $('close').textContent = t(TEXT.close);
+  if (room.open) furnish(room.dataset.id);
   power(allOn);
   measure();
 }
@@ -90,8 +108,9 @@ function power(on) {
 }
 
 /* ---------- walking ---------- */
-const N = PROJECTS.length, street = $('street'), track = $('track'), intro = $('intro');
+const N = PROJECTS.length + 1, street = $('street'), track = $('track'), intro = $('intro');
 const HERO = 1.1, SEG = 1.05; // screens of scroll for the opening, and for each step between shops
+const cam3 = { x: 0, s: 1, dir: 1 }; // where the camera is, for the people and the car in life.js
 let calm = false, vw = 0, vh = 0, pitch = 0, cur = 0, focus = 0, wide = .42, raf = 0, last = -1;
 const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
@@ -122,6 +141,7 @@ function draw() {
     const wideCam = vw / 2 / wide - (vw > vh ? 0 : pitch * .16);
     const x = wideCam + (focus - wideCam) * h + cam * pitch;
     const dir = L ? 1 : -1;
+    cam3.x = x; cam3.s = s; cam3.dir = dir;
     track.style.transform = `translateX(${dir * (vw / 2 - x * s)}px) scale(${s})`;
     $('far').style.transform = `translateX(${-(cam * vw * .22 + h * vw * .06)}px)`;
     root.style.setProperty('--n', Math.min(1, (cam + h * .4) / (N - 1.6)).toFixed(3));
@@ -165,7 +185,7 @@ const goTo = (i) => {
   else scrollTo({ top: yFor(i), behavior: 'smooth' });
 };
 $('stops').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.i); });
-document.querySelector('[data-go]').addEventListener('click', (e) => { e.preventDefault(); goTo(0); });
+document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(+a.dataset.go); }));
 $('power').addEventListener('click', () => power(!allOn));
 
 /* ---------- language ---------- */
@@ -176,20 +196,97 @@ $('lang').addEventListener('click', () => {
 });
 
 /* ---------- posters ---------- */
-const wall = $('wall'), big = $('big');
-const slide = (d) => wall.scrollBy({ left: (L ? 1 : -1) * d * Math.min(420, wall.clientWidth * .8), behavior: calm ? 'auto' : 'smooth' });
-$('prev').addEventListener('click', () => slide(-1));
-$('next').addEventListener('click', () => slide(1));
-wall.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') { e.preventDefault(); slide(L ? -1 : 1); }
-  if (e.key === 'ArrowRight') { e.preventDefault(); slide(L ? 1 : -1); }
+const big = $('big');
+let poster = 0;
+function showPoster(k) {
+  poster = (k + TILT.length) % TILT.length;
+  const img = big.querySelector('img');
+  img.src = `img/jamra-${poster + 1}.webp`; img.alt = `${t(TEXT.poster)} ${poster + 1}`;
+  if (!big.open) big.showModal();
+}
+$('prev').addEventListener('click', () => showPoster(poster - 1));
+$('next').addEventListener('click', () => showPoster(poster + 1));
+$('close').addEventListener('click', () => big.close());
+big.addEventListener('click', (e) => { if (e.target === big) big.close(); });
+big.addEventListener('keydown', (e) => {
+  const d = { ArrowLeft: L ? -1 : 1, ArrowRight: L ? 1 : -1 }[e.key];
+  if (d) { e.preventDefault(); showPoster(poster + d); }
 });
-wall.addEventListener('click', (e) => {
-  const img = e.target.closest('button')?.querySelector('img');
-  if (!img) return;
-  const to = big.querySelector('img'); to.src = img.src; to.alt = img.alt; big.showModal();
+track.addEventListener('click', (e) => {
+  const p = e.target.closest('[data-poster]'), d = e.target.closest('[data-in]');
+  if (p) showPoster(+p.dataset.poster);
+  if (d) enter(d.dataset.in);
 });
-big.addEventListener('click', () => big.close());
+
+/* ---------- walking into a shop: the door opens, the camera goes through it, the room appears ---------- */
+const room = $('room'), scene = document.querySelector('.scene');
+const at = (id) => PROJECTS.findIndex((p) => p.id === id);
+function furnish(id) {
+  const i = at(id), p = PROJECTS[i], r = ROOMS[id], next = PROJECTS[(i + 1) % PROJECTS.length];
+  const [first, ...rest] = r.pics;
+  const shot = (n) => `<figure class="${/-(d|2|3)$/.test(n) ? 'tall' : ''}"><img src="img/${n}.webp" alt="${t(p.title)}" decoding="async"></figure>`;
+  room.style.cssText = `--c:${p.color}`;
+  room.dataset.id = id;
+  room.setAttribute('aria-label', t(p.title));
+  room.innerHTML = `<div class="bar"><button type="button" class="btn line" data-leave>${t(TEXT.leave)}</button></div>
+    <div class="inside">
+      <header><div class="plate" style="font-family:'${p.font}',Alexandria">${emblem(id)}<h2>${t(p.sign)}</h2></div><p>${t(p.who)}</p></header>
+      <div class="show">${shot(first)}</div>
+      <div class="tell"><section><h3>${t(TEXT.why)}</h3><p>${t(r.why)}</p></section>
+        <section><h3>${t(TEXT.does)}</h3><ul>${r.does.map((d) => `<li>${t(d)}</li>`).join('')}</ul></section></div>
+      ${rest.length ? `<div class="phones">${rest.map(shot).join('')}</div>` : ''}
+      <div class="out"><a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}${ARROW}</a><button type="button" class="btn line" data-next="${next.id}">${t(TEXT.nextShop)}: ${t(next.title)}</button></div>
+    </div>`;
+  room.scrollTop = 0;
+}
+// zoom the street towards the door of shop i; back = true plays it the other way
+function through(i, back) {
+  const stop = track.children[i], door = stop.querySelector('.door') || stop.querySelector('.win');
+  const b = door.getBoundingClientRect(), o = scene.getBoundingClientRect();
+  scene.style.transformOrigin = `${b.x - o.x + b.width / 2}px ${b.y - o.y + b.height / 2}px`;
+  const leaf = stop.querySelector('.door img');
+  const o1 = { duration: back ? 520 : 780, easing: back ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.6,0,.7,.4)', direction: back ? 'reverse' : 'normal' };
+  leaf?.animate([{ transform: 'perspective(500px) rotateY(0)' }, { transform: `perspective(500px) rotateY(${L ? 78 : -78}deg)`, offset: .55 }, { transform: `perspective(500px) rotateY(${L ? 78 : -78}deg)` }], o1);
+  return scene.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: .35 }, { transform: 'scale(4.200)' }], o1).finished.catch(() => {});
+}
+let busy = false;
+const mark = (id) => { try { history.pushState({ room: id }, '', id ? `#${id}` : location.pathname + location.search); } catch { /* sandboxed page: no address change */ } };
+async function enter(id, quiet) {
+  const i = at(id);
+  if (i < 0 || busy || room.open) return;
+  busy = true;
+  furnish(id);
+  if (!calm && !quiet) await through(i);
+  document.activeElement?.blur(); // or closing would scroll the street back to the old button
+  room.showModal();
+  busy = false;
+  if (!quiet) mark(id);
+}
+async function leave(quiet) {
+  if (!room.open || busy) return;
+  busy = true;
+  const i = at(room.dataset.id);
+  if (!calm) {
+    // come out in front of the shop we were in, even after moving between rooms
+    if (!track.children[i].classList.contains('here')) { scrollTo({ top: yFor(i), behavior: 'instant' }); cur = (scrollY - street.offsetTop) / innerHeight; last = -1; draw(); }
+    await room.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished;
+  }
+  room.close();
+  if (!calm) await through(i, true);
+  track.children[i].querySelector('.go .btn').focus({ preventScroll: true });
+  busy = false;
+  if (!quiet) mark('');
+}
+room.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
+room.addEventListener('click', (e) => {
+  if (e.target.closest('[data-leave]')) leave();
+  const n = e.target.closest('[data-next]');
+  if (n) { furnish(n.dataset.next); mark(n.dataset.next); room.querySelector('.inside').animate([{ opacity: 0, translate: `${L ? 60 : -60}px 0` }, { opacity: 1, translate: '0 0' }], { duration: calm ? 0 : 350, easing: 'ease-out' }); }
+});
+addEventListener('popstate', () => {
+  const id = location.hash.slice(1);
+  if (at(id) < 0) leave(true); else if (room.open) furnish(id); else enter(id, true);
+});
 
 /* ---------- the empty shop opens its shutter when you reach it ---------- */
 const opener = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) $('empty').classList.add('lit'); }), { threshold: .6 });
@@ -223,4 +320,11 @@ addEventListener('scroll', slideBand, { passive: true });
 skyline();
 render();
 document.fonts?.ready.then(measure);
+if (at(location.hash.slice(1)) >= 0) {
+  const id = location.hash.slice(1);
+  if (!calm) scrollTo({ top: yFor(at(id)), behavior: 'instant' });
+  enter(id, true);
+}
+// what life.js needs to know about the street
+window.STREET = { cam: cam3, power, scene, isCalm: () => calm, isDark: () => theme === 'dark', isInside: () => room.open };
 }
