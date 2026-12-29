@@ -23,7 +23,7 @@
 .emb.store{transform-origin:50% 12%;animation:swing 3.4s ease-in-out infinite alternate}
 .emb.sanabel{transform-origin:50% 100%;animation:swing 4.2s ease-in-out infinite alternate}
 .emb.map path:last-child{transform-origin:50% 42%;animation:burn 1.3s ease-in-out infinite alternate}
-@keyframes spin{0%,45%{transform:translateZ(6cqw) rotateY(0)}100%{transform:translateZ(6cqw) rotateY(360deg)}}
+@keyframes spin{0%,45%{transform:translateZ(10cqw) rotateY(0)}100%{transform:translateZ(10cqw) rotateY(360deg)}}
 @keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
 @keyframes burn{0%{scale:1 1}40%{scale:.88 1.08}100%{scale:1.05 .94}}
 [data-theme=light] .emb,[data-theme=light] .plate .emb{stroke:var(--c);filter:none;stroke-width:2.8}
