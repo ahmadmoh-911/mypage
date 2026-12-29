@@ -29,9 +29,8 @@ function shop(p, i) {
   const pic = (k, alt) => `<img src="img/${p.id}-${k}.webp" alt="${alt}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`;
   const a = p.link ? `a href="${p.link}" target="_blank" rel="noopener" tabindex="-1"` : 'span';
   const z = p.link ? 'a' : 'span';
-  const bars = [30, 62, 48, 72, 55, 68, 40, 64, 34, 52].map((h, k) => `<b style="--h:${h};--k:${k}"></b>`).join('');
-  const win = p.id === 'sound' ? `<div class="eq">${bars}</div>` : pic('w', t(p.title));
-  const door = p.id === 'map' ? '' : `<${a} class="door">${p.id === 'sound' ? '<div class="wood"></div>' : pic('d', '')}</${z}>`;
+  const win = pic('w', t(p.title));
+  const door = p.id === 'map' ? '' : `<${a} class="door">${pic('d', '')}</${z}>`;
   return `<article class="stop ${p.id === 'map' ? 'board' : ''}" style="--i:${i};--c:${p.color};--wall:${p.wall}">
     ${lamp}
     <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>
