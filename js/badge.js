@@ -27,7 +27,7 @@ function step(dt) {
     vx += ((x - ox) / dt - vx) * .2; vy += ((y - oy) / dt - vy) * .2;
   } else {
     const d = Math.hypot(x - ax, y) || 1, pull = d > L ? K * (d - L) : 0;
-    const breeze = Math.sin(air * 1.35) * 7 * G / L; // left on its own, it sways about 7px each way
+    const breeze = Math.sin(air * 1.5) * 14 * G / L; // left on its own, it sways about 14px each way
     vx += (breeze - (x - ax) / d * pull - vx * 1.5) * dt;
     vy += (G - y / d * pull - vy * 1.7) * dt;
     vx = lim(vx, 3200); vy = lim(vy, 3200);
@@ -39,7 +39,7 @@ function step(dt) {
   const lean = hold ? lim(-vx * .0005 - (x - ax) * .0006, .6) : -Math.atan2(x - ax, Math.max(y, L * .5));
   va += ((lean - a) * 150 - va * 8) * dt; a += va * dt;
   const rest = side + 360 * Math.round((r - side) / 360); // it always comes to rest facing you, on the side you chose
-  vr += ((rest + (hold ? 0 : Math.sin(air * 1.35 - .9) * 6) - r) * (hold ? 14 : 42) - vr * (hold ? 5 : 2.6)) * dt; r += vr * dt;
+  vr += ((rest + (hold ? 0 : Math.sin(air * 1.5 - .9) * 13) - r) * (hold ? 14 : 42) - vr * (hold ? 5 : 2.6)) * dt; r += vr * dt;
 }
 function paint() {
   const up = isCalm() ? 0 : cam.h * (H * .5 + h); // walking down the street pulls it up and away
