@@ -64,7 +64,7 @@
 .paste{position:relative;padding:14.5cqw 3cqw 5cqw;border-top:2.2cqw solid var(--trim);background:repeating-linear-gradient(90deg,#0000 0 24.6cqw,#0003 24.6cqw 25cqw),radial-gradient(70% 90% at 50% 0,#0000,#0005),var(--wal);transition:background .4s}
 .lit .paste{background:repeating-linear-gradient(90deg,#0000 0 24.6cqw,#0003 24.6cqw 25cqw),radial-gradient(75% 100% at 50% 0,#ffcf8a4d,#0000 75%),var(--wal)}
 .tag{position:absolute;top:0;inset-inline-start:5cqw;font:400 11.5cqw/1.25 Second,serif;color:#ff5a1f;rotate:-3deg;opacity:.92}
-.sheets{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6cqw 2cqw;align-items:center}
+.sheets{display:grid;grid-template-columns:repeat(8,1fr);gap:2.6cqw 2cqw;align-items:center}
 .sheets button{border:0;padding:0;background:none;rotate:var(--r);box-shadow:0 .4cqw 1.4cqw #0008;transition:rotate .25s,scale .25s}
 .sheets button:hover{rotate:0deg;scale:1.06;z-index:2}
 .sheets img{display:block;width:100%;aspect-ratio:.86;object-fit:cover;object-position:top;filter:brightness(.35);transition:filter .5s;clip-path:polygon(0 1%,38% 0,100% .6%,99.4% 52%,100% 100%,61% 99.2%,0 100%,.7% 40%)}
@@ -132,3 +132,20 @@
 .weak :is(.mirror,.pool,.emb){animation:none!important}
 .txt .btn.line{background:color-mix(in oklab,var(--bg) 78%,transparent)}
 @supports(overflow:clip){.scene{overflow:clip}}
+
+.sheets button{grid-column:span 2}.sheets button:nth-child(5){grid-column:2/span 2}
+.away{visibility:hidden}.away *{animation:none!important}
+
+/* the light version, for phones: the same street and lights, without the blurs, the 3D and the rain */
+.lite :is(.rain,.mirror){display:none}
+.lite .track .shell{transform:none;transform-style:flat}
+.lite :is(.far,.sky,.kite,.txt,.intro h1){translate:none}
+.lite .pool{filter:none;opacity:.35;animation:none!important}
+.lite .kite,.lite .emb,.lite .open svg{filter:none!important}
+.lite .stop:not(.here) .emb,.lite .stop:not(.here) .emb *{animation:none}
+.lite .lit .sign{text-shadow:0 0 2.4cqw var(--glow);animation:none}
+.lite .lit .sign::before{box-shadow:none}
+.lite .lit :is(.win,.door){box-shadow:none}
+.lite :is(.win,.door) img{animation:none!important;transition:none}
+.lite header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite header:is(.solid,.on){background:var(--bg2)}

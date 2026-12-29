@@ -92,7 +92,7 @@ dt{color:var(--dim);font-size:14px}dl div{border-bottom:1px solid var(--line)}
 #about h3{font-size:clamp(26px,3vw,40px)}
 .tools{gap:14px}
 .tools li{border:1px solid var(--line);border-radius:20px;padding:24px 22px 28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:radial-gradient(120% 110% at 0 0,color-mix(in oklab,var(--t) 24%,transparent),transparent 62%),var(--bg2)}
-.tools li:nth-child(1){--t:#ffb020}.tools li:nth-child(2){--t:#17b897}.tools li:nth-child(3){--t:#4d82ff}.tools li:nth-child(4){--t:#ff5b4d}
+.tools li:nth-child(1){--t:#ffb020}.tools li:nth-child(2){--t:#17b897}.tools li:nth-child(3){--t:#4d82ff}.tools li:nth-child(4){--t:#ff5b4d}.tools li:nth-child(5){--t:#b06bff}.tools li:nth-child(6){--t:#5fc8e8}
 .tools b{font-size:21px;margin:0}.tools span{color:var(--dim);font-size:15px}[dir=rtl] .tools span{text-align:right}
 @media(max-width:480px){.tools li{min-height:0;gap:10px}}
 #contact{background:radial-gradient(70vw 80% at 100% 100%,#0e4a4440,transparent),var(--bg);border-top:1px solid var(--line)}

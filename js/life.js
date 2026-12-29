@@ -38,6 +38,7 @@ const make = (cls, box, body) => {
   life.append(s); return s;
 };
 // at: starting place in screens; v: speed as a share of the actor's own height per second; h: height as a share of a shop
+const lite = root.classList.contains('lite');
 const cast = [
   { el: make('who', '0 0 60 150', man(true)), at: .15, v: .42, h: .27, low: .34, ratio: .4 },
   { el: make('who', '0 0 60 150', woman), at: 1.02, v: -.34, h: .26, low: .22, ratio: .4 },
@@ -45,6 +46,7 @@ const cast = [
   { el: make('who', '0 0 60 150', man(false)), at: 1.7, v: -.45, h: .275, low: .42, ratio: .4 },
   { el: make('cat', '0 0 66 40', cat), at: .62, v: 1.1, h: .055, low: .3, ratio: 1.65 },
 ];
+if (lite) for (const a of cast.splice(1, 3)) a.el.remove(); // one walker and the cat
 const car = { el: make('taxi', '0 0 330 76', taxi), t: 6, dir: 1 };
 
 /* ---------- rain, only at night ---------- */
@@ -83,7 +85,7 @@ function pour(dt) {
 /* ---------- depth: the street leans a little with the mouse or the phone ---------- */
 let aim = [0, 0], now = [0, 0], rest = null;
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; }, { passive: true });
-addEventListener('deviceorientation', (e) => {
+if (!lite) addEventListener('deviceorientation', (e) => {
   if (e.gamma === null || e.gamma === undefined) return;
   rest ??= [e.gamma, e.beta];
   rest = [rest[0] + (e.gamma - rest[0]) * .01, rest[1] + (e.beta - rest[1]) * .01]; // however the phone is held becomes "straight"
@@ -106,7 +108,8 @@ function tick(ms) {
     a.x = (a.x ?? a.at * span / 2) + a.v * h * dt;
     const x = ((a.x - eye) % span + span) % span - w * 2;
     const way = Math.sign(a.v) * cam.dir;
-    a.el.style.cssText = `height:${h}px;bottom:${road * a.low}px;transform:translateX(${cam.dir > 0 ? x : W - x - w}px) scaleX(${way})`;
+    if (a.h0 !== h) { a.h0 = h; a.el.style.height = `${h}px`; a.el.style.bottom = `${road * a.low}px`; }
+    a.el.style.transform = `translateX(${cam.dir > 0 ? x : W - x - w}px) scaleX(${way})`;
   }
   car.t -= dt;
   const cw = size * .82;
@@ -116,7 +119,7 @@ function tick(ms) {
     car.el.style.cssText = `display:block;width:${cw}px;bottom:${road * .02}px;transform:translateX(${car.x}px) scaleX(${car.dir})`;
     if (car.x > W + cw * .2 || car.x < -cw * 1.2) { car.x = undefined; car.dir *= -1; car.t = 9 + Math.random() * 8; car.el.style.cssText = 'display:none'; }
   }
-  if (!weak) pour(dt);
+  if (!weak && !lite) pour(dt);
   const next = now.map((v, k) => v + (aim[k] - v) * .07);
   if (Math.abs(next[0] - now[0]) + Math.abs(next[1] - now[1]) > .0006) {
     now = next;

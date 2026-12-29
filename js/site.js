@@ -16,7 +16,7 @@ const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3
 /* ---------- drawings ---------- */
 const ROOFS = {
   tank: '<path d="M12 26V13h9v13M26 26V11h9v15" fill="#2a2150"/><path d="M12 13h9M26 11h9" stroke="#5b4c92" stroke-width="2"/><path d="M70 26V12M70 14l7-5M70 18l-6-5" stroke="#2a2150" stroke-width="1.4"/>',
-  dish: '<path d="M18 26v-8" stroke="#2a2150" stroke-width="1.6"/><path d="M10 10a10 10 0 0 0 15 10z" fill="#efe8fa"/><path d="M18 15l6-6" stroke="#2a2150"/><path d="M62 26V12h10v14M76 26V14h9v12" fill="#2a2150"/>',
+  rooms: '<path d="M12 26V15h20v11M62 26V12h10v14M76 26V14h9v12" fill="#2a2150"/><path d="M10 15h24" stroke="#5b4c92" stroke-width="2"/>',
   solar: '<path d="M14 26l7-13h26l-7 13z" fill="#25488f"/><path d="M23 26l7-13M32 26l7-13M17.500 19.500h26" stroke="#a9c4ff" stroke-width=".7"/><path d="M68 26V11h10v15" fill="#2a2150"/>',
   laundry: '<path d="M10 26V9M88 26V9" stroke="#2a2150" stroke-width="1.6"/><path d="M10 10Q49 16 88 10" stroke="#fff" stroke-width=".6" fill="none"/><path d="M20 12l10 .9v9H20zM56 13.500l9-.4v11h-9z" fill="#fff"/><path d="M34 13.200l14 .6v7H34z" fill="#e8505b"/><path d="M70 12.500l9-.8v8h-9z" fill="#2ec4b6"/>',
   none: '',
@@ -51,11 +51,11 @@ function shop(p, i) {
 }
 
 // the last stop: a concrete wall with the Jamra posters pasted on it
-const TILT = [-3, 1.500, -1.200, 2.600, 2, -2.200, 1.400, -1.600];
+const POSTERS = [[1, -3], [2, 1.5], [4, -1.2], [5, 2.6], [6, 2], [7, -2.2], [8, 1.4]]; // picture number, how crooked it hangs
 const posterWall = (i) => `<article class="stop hoard" style="--i:${i};--c:#ff5a1f;--wall:#777">
     ${lamp}
     <div class="bld"><div class="shell"><div class="paste"><span class="tag">${t(['جمرة', 'Jamra'])}</span>
-      <div class="sheets">${TILT.map((r, k) => `<button type="button" data-poster="${k}" style="--r:${r}deg"><img src="img/jamra-${k + 1}.webp" alt="${t(TEXT.poster)} ${k + 1}" loading="lazy" decoding="async"></button>`).join('')}</div></div></div><div class="pool"></div></div>
+      <div class="sheets">${POSTERS.map(([n, r], k) => `<button type="button" data-poster="${k}" style="--r:${r}deg"><img src="img/jamra-${n}.webp" alt="${t(TEXT.poster)} ${k + 1}" loading="lazy" decoding="async"></button>`).join('')}</div></div></div><div class="pool"></div></div>
     <div class="txt"><h2>${two(t(TEXT.postersTitle))}</h2><p class="what">${t(TEXT.postersText)}</p><div class="go"><button type="button" class="btn" data-poster="0">${t(TEXT.browse)}${ARROW}</button></div></div>
   </article>`;
 
@@ -108,10 +108,11 @@ function power(on) {
 }
 
 /* ---------- walking ---------- */
-const N = PROJECTS.length + 1, street = $('street'), track = $('track'), intro = $('intro');
+const N = PROJECTS.length + 1, street = $('street'), track = $('track'), sky = document.querySelector('.sky'), intro = $('intro');
 const HERO = 1.1, SEG = 1.05; // screens of scroll for the opening, and for each step between shops
 const cam3 = { x: 0, s: 1, dir: 1 }; // where the camera is, for the people and the car in life.js
-let calm = false, vw = 0, vh = 0, pitch = 0, cur = 0, focus = 0, wide = .42, raf = 0, last = -1;
+const lite = root.classList.contains('lite'); // phones: same street, fewer effects (see the end of life.css)
+let calm = false, then = 0, vw = 0, vh = 0, pitch = 0, cur = 0, focus = 0, wide = .42, raf = 0, last = -1;
 const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
 function measure() {
@@ -126,11 +127,13 @@ function measure() {
   last = -1; ask();
 }
 const yFor = (i) => street.offsetTop + (HERO + i * SEG + .02) * innerHeight;
-function draw() {
+function draw(ms = performance.now()) {
   raf = 0;
+  const dt = then ? Math.min(.1, Math.max(.008, (ms - then) / 1000)) : .016;
+  then = ms;
   if (calm) return;
   const target = (scrollY - street.offsetTop) / innerHeight;
-  cur += (target - cur) * .16;
+  cur += (target - cur) * (1 - Math.exp(-dt * (lite ? 16 : 10.5))); // by time, not by frame, so a slow phone does not fall behind
   if (Math.abs(target - cur) < .0008) cur = target;
   if (cur !== last) {
     last = cur;
@@ -144,8 +147,7 @@ function draw() {
     cam3.x = x; cam3.s = s; cam3.dir = dir;
     track.style.transform = `translateX(${dir * (vw / 2 - x * s)}px) scale(${s})`;
     $('far').style.transform = `translateX(${-(cam * vw * .22 + h * vw * .06)}px)`;
-    root.style.setProperty('--n', Math.min(1, (cam + h * .4) / (N - 1.6)).toFixed(3));
-    root.style.setProperty('--dash', `${dir * -cam * pitch % 96}px`);
+    sky.style.setProperty('--n', Math.min(1, (cam + h * .4) / (N - 1.6)).toFixed(3));
     intro.style.opacity = 1 - h * 1.9;
     intro.style.transform = `translateY(${-h * vh * .35}px) scale(${1 + h * .5})`;
     intro.style.visibility = h > .55 ? 'hidden' : '';
@@ -157,6 +159,7 @@ function draw() {
     [...track.children].forEach((e, j) => {
       const on = j === here && Math.abs(cam - j) < .3;
       e.classList.toggle('here', on);
+      e.classList.toggle('away', Math.abs(cam - j) > (h < .98 ? 3 : 1.3)); // nobody can see it: do not draw it
       if (on && !seen.has(j)) seen.add(j);
       if (seen.has(j) && !e.classList.contains('lit')) e.classList.add('lit');
     });
@@ -166,7 +169,7 @@ function draw() {
       j === here ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
     });
     ask();
-  }
+  } else then = 0; // standing still: the next step starts fresh
 }
 function ask() { if (!raf) raf = requestAnimationFrame(draw); }
 addEventListener('scroll', () => {
@@ -199,9 +202,9 @@ $('lang').addEventListener('click', () => {
 const big = $('big');
 let poster = 0;
 function showPoster(k) {
-  poster = (k + TILT.length) % TILT.length;
+  poster = (k + POSTERS.length) % POSTERS.length;
   const img = big.querySelector('img');
-  img.src = `img/jamra-${poster + 1}.webp`; img.alt = `${t(TEXT.poster)} ${poster + 1}`;
+  img.src = `img/jamra-${POSTERS[poster][0]}.webp`; img.alt = `${t(TEXT.poster)} ${poster + 1}`;
   if (!big.open) big.showModal();
 }
 $('prev').addEventListener('click', () => showPoster(poster - 1));

@@ -7,7 +7,7 @@ const TEXT = {
   navDesign: ['التصاميم', 'Design'],
   navAbout: ['عنّي', 'About'],
   navContact: ['تواصل', 'Contact'],
-  lead: ['ببني تطبيقات ومواقع لناس من حواليّ: صيدلية، محل، مدرسة، ومؤسسة. انزل وامشِ معي بالشارع.', 'I build apps and websites for people around me: a pharmacy, a shop, a school, a foundation. Scroll to walk down the street.'],
+  lead: ['أمن سيبراني، شبكات، وأنظمة كاملة. بعرف كيف الإشي بينكسر، فببنيه صح. انزل وامشِ معي بالشارع وشوف شغلي.', 'Cybersecurity, networks and complete systems. I know how things break, so I build them right. Scroll to walk down the street and see my work.'],
   powerOn: { dark: ['ولّع الشارع', 'Light up the street'], light: ['افتح المحلات', 'Open the shops'] },
   powerOff: { dark: ['طفّي الشارع', 'Lights off'], light: ['سكّر المحلات', 'Close the shops'] },
   theme: { dark: ['حوّل لنهار', 'Switch to day'], light: ['حوّل لليل', 'Switch to night'] },
@@ -40,7 +40,7 @@ const PROJECTS = [
     who: ['لأبوي الصيدلي', 'For my father, a pharmacist'],
     text: ['نظام كامل للصيدلية: بيع، مخزون بتواريخ الصلاحية، موردين وديون. وبيضل شغّال والنت قاطع.', 'A full pharmacy system: sales, stock with expiry dates, suppliers and debts. It keeps working when the internet is down.'],
     tech: 'React, Dexie, Capacitor', link: 'https://ahmadmoh-911.github.io/pharmacy/', open: ['افتح التطبيق', 'Open the app'] },
-  { id: 'store', color: '#c8102e', font: 'Rakkas', wall: '#a07fa8', roof: 'dish',
+  { id: 'store', color: '#c8102e', font: 'Rakkas', wall: '#a07fa8', roof: 'rooms',
     sign: ['ستور هاب', 'Store Hub'], title: ['ستور هاب', 'Store Hub'],
     who: ['لصاحب محل ملابس', 'For a clothing shop owner'],
     text: ['نقطة بيع وفواتير ومخزون للمحل. بيحسب الربح الحقيقي لكل قطعة، وبيحفظ نسخة احتياطية على Google Drive.', 'Point of sale, invoices and stock for the shop. It works out the real profit on every item and backs up to Google Drive.'],
@@ -63,29 +63,32 @@ const PROJECTS = [
 ];
 
 const STORY = [
-  ['أنا أحمد، طالب سنة تانية هندسة أنظمة حاسوب بجامعة الأزهر في غزة، ومعدلي امتياز.', 'I’m Ahmed, a second-year computer systems engineering student at Al-Azhar University in Gaza, with an excellent grade average.'],
-  ['أغلب شغلي بيبدأ من مشكلة عند حدا بعرفه. الصيدلية بدها جرد، والمحل بده فواتير، والمدرسة بدها مكان لأوراقها. بقعد معهم، بفهم كيف بيشتغلوا، وببني إشي بيستعملوه كل يوم.', 'Most of my work starts with a problem someone I know has. The pharmacy needs stock counts, the shop needs invoices, the school needs a place for its worksheets. I learn how they work, then build something they can use every day.'],
-  ['النت عنّا مش مضمون، عشان هيك بخلّي تطبيقاتي تشتغل بدونه. وبهتم بأمن تطبيقات الويب، لأن الناس حاطّة فيها مصاريها وبياناتها.', 'The internet here is not guaranteed, so I make my apps work without it. I also care about web application security, because people trust these apps with their money and their data.'],
-  ['وبعيد عن الكود، بحب هندسة السيارات وتصليح الهاردوير.', 'Away from code, I love cars and repairing hardware.'],
+  ['أنا أحمد. بشتغل بالأمن السيبراني والشبكات، وببني أنظمة كاملة من قاعدة البيانات للشاشة.', 'I’m Ahmed. I work in cybersecurity and networking, and I build complete systems, from the database to the screen.'],
+  ['بعرف كيف الموقع بينخترق، وعشان هيك بعرف كيف ينحمى. بشتغل على Kali Linux ومعه Burp Suite: بمسك الطلب قبل ما يوصل السيرفر، بغيّر فيه، وبشوف وين التطبيق بيصدّق إشي ما لازم يصدّقه. وبثغرات SQL Injection بوصل من حقل عادي بالصفحة لقاعدة البيانات اللي وراها، وبسكّر الثغرة من أصلها. وكل فحص بيكون بإذن صاحب الموقع.', 'I know how a website gets broken into, and that is how I know how to protect it. I work with Kali Linux and Burp Suite: I catch a request before it reaches the server, change it, and look for the place where the app trusts something it should not. With SQL injection I go from an ordinary field on the page to the database behind it, then close the hole at its root. Every test is done with the owner’s permission.'],
+  ['وبالشبكات بشوف الصورة كاملة: كيف الأجهزة بتحكي مع بعض، شو بيمرق بينها، ووين ممكن حدا يدخل. الموقع آخر طبقة بس، والحماية بتبدأ من تحتها.', 'In networking I look at the whole picture: how devices talk to each other, what passes between them, and where someone could get in. The website is only the top layer. Protection starts below it.'],
+  ['وهالخبرة داخلة بكل إشي ببنيه، من نظام صيدلية لمنصة مدرسة لمتجر إلكتروني: صلاحيات مكتوبة جوا قاعدة البيانات، وأكواد ما بتنحفظ مكشوفة، وتطبيقات بتضل شغّالة والنت قاطع.', 'That experience goes into everything I build, from a pharmacy system to a school platform to an online store: permissions written inside the database, codes that are never stored in the open, and apps that keep working when the internet is down.'],
+  ['وإيدي بالهاردوير كمان: بفك وبصلّح الأجهزة، وبحب هندسة السيارات. بدي أفهم كل إشي من جوا.', 'I am hands-on with hardware too: I open devices up and repair them, and I love car engineering. I want to understand everything from the inside.'],
 ];
 const FACTS = [
-  [['الدراسة', 'Studying'], ['هندسة أنظمة حاسوب، سنة تانية', 'Computer systems engineering, year two']],
-  [['الجامعة', 'University'], ['جامعة الأزهر، غزة', 'Al-Azhar University, Gaza']],
-  [['المعدل', 'Grades'], ['امتياز', 'Excellent']],
+  [['المجال', 'Field'], ['أمن سيبراني، شبكات، وتطوير أنظمة', 'Cybersecurity, networking and systems development']],
+  [['الدراسة', 'Studying'], ['هندسة أنظمة حاسوب، جامعة الأزهر، غزة', 'Computer systems engineering, Al-Azhar University, Gaza']],
+  [['السنة والمعدل', 'Year and grades'], ['سنة تانية، امتياز', 'Year two, excellent']],
   [['اللغات', 'Languages'], ['العربية والإنجليزية', 'Arabic and English']],
   [['الفريق', 'Team'], ['جمرة', 'Jamra']],
 ];
 const TOOLS = [
+  [['اختراق وحماية المواقع', 'Web hacking and defence'], 'Kali Linux, Burp Suite, SQL Injection'],
+  [['شبكات وأنظمة', 'Networks and systems'], 'TCP/IP, DNS, HTTP/HTTPS, Linux'],
+  [['بيانات وسيرفرات', 'Data and servers'], 'PostgreSQL, Supabase, Node.js, Cloudflare Workers, IndexedDB'],
   [['واجهات', 'Interfaces'], 'JavaScript, React, HTML, CSS, Tailwind, Three.js'],
-  [['بيانات وسيرفرات', 'Data and servers'], 'Supabase, PostgreSQL, IndexedDB, Node.js, Cloudflare Workers'],
   [['موبايل', 'Mobile'], 'PWA, Capacitor, Kotlin, Android'],
-  [['كمان', 'Also'], ['Python، Git، GitHub Actions، وأدوات الذكاء الاصطناعي', 'Python, Git, GitHub Actions and AI tools']],
+  [['كمان', 'Also'], ['Python، Git، GitHub Actions، أدوات الذكاء الاصطناعي، وصيانة الهاردوير', 'Python, Git, GitHub Actions, AI tools and hardware repair']],
 ];
 
 // The big words that slide past between the street and the posters, one list per row.
 const BAND = [
-  [['تطبيقات', 'Apps'], ['مواقع', 'Websites'], ['متاجر', 'Stores'], ['أنظمة بيع', 'Point of sale']],
-  [['بدون نت', 'Works offline'], ['تصميم', 'Design'], ['أندرويد', 'Android'], ['لوحات تحكم', 'Dashboards']],
+  [['أمن سيبراني', 'Cybersecurity'], ['شبكات', 'Networks'], ['أنظمة', 'Systems'], ['تطبيقات', 'Apps']],
+  [['Kali Linux', 'Kali Linux'], ['مواقع', 'Websites'], ['SQL Injection', 'SQL Injection'], ['تصميم', 'Design']],
 ];
 
 // What you read after walking into a shop: why it was needed, what it does, and which pictures hang inside.

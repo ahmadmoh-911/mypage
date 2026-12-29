@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أحمد المصري | Ahmed El-Masri</title>
 <meta name="claude:search" content="A personal portfolio site drawn as a street at night. Scrolling walks past five shops, and each shop lights up to show a real app or website in its window. The last stop is a wall of design posters. Below are an about section and contact links. Arabic and English.">
-<meta name="description" content="أحمد المصري، مطوّر تطبيقات ومواقع وطالب هندسة أنظمة حاسوب في غزة. Ahmed El-Masri, app and web developer and computer systems engineering student in Gaza.">
+<meta name="description" content="أحمد المصري: أمن سيبراني وشبكات وتطوير أنظمة، من غزة. Ahmed El-Masri: cybersecurity, networking and systems development, from Gaza.">
 <meta property="og:title" content="Ahmed El-Masri">
-<meta property="og:description" content="Apps and websites built for people in Gaza, shown as a street you can walk down.">
+<meta property="og:description" content="Cybersecurity, networks and complete systems. Walk down the street and see the work.">
 <meta property="og:image" content="https://ahmadmoh-911.github.io/mypage/img/share.jpg">
 <meta property="og:url" content="https://ahmadmoh-911.github.io/mypage/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d10'/%3E%3Cpath d='M16 4 26 14H16Z' fill='%23ff5b4d'/%3E%3Cpath d='M16 4 6 14h10ZM16 28 26 14H16Z' fill='%23ffb020'/%3E%3Cpath d='M16 28 6 14h10Z' fill='%2317b897'/%3E%3C/svg%3E">
 <script>
+// phones and tablets get the light version of the street
+if (matchMedia('(pointer:coarse)').matches || innerWidth < 760) document.documentElement.classList.add('lite');
 // the opening plays once per visit, only at the top of the page, and never for people who asked for less motion
 try { if (!location.hash && !sessionStorage.opened && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(innerHeight < 480 && innerWidth > innerHeight)) document.documentElement.classList.add('opening'); } catch { /* no storage: skip the opening */ }
 </script>

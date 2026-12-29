@@ -152,7 +152,7 @@ dl div{padding-block:12px;border-bottom:2px solid #2a1d5722}
 dt{font-size:15px;color:#5b4a86}
 dd{font-weight:600}
 #about h3{font:400 34px/1.1 Lalezar;margin:64px 0 18px}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .tools b{display:block;margin-bottom:4px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}#about{padding-block:72px}}
 @media(max-width:480px){.tools{grid-template-columns:minmax(0,1fr);gap:18px}}
