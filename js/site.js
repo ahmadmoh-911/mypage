@@ -9,8 +9,10 @@ let theme = params.get('theme');
 try { theme = theme || localStorage.getItem('theme'); } catch { /* storage blocked: start at night */ }
 root.dataset.theme = theme = theme === 'light' ? 'light' : 'dark';
 const t = (v) => (Array.isArray(v) ? v[L] : v);
-// headings speak in two voices: the last word is in the second typeface
-const two = (s) => { const w = s.split(' '), z = w.pop(); return `<b>${w.join(' ')}</b> <i>${z}</i>`; };
+// each word is its own box, so a heading breaks between words only
+const two = (s) => s.split(' ').map((w) => `<b>${w}</b>`).join(' ');
+// a screenshot on the device it was taken on
+const device = (src, alt, lazy) => { const tall = /-(d|2|3)$/.test(src); return `<span class="${tall ? 'phone' : 'lap'}"><span class="scr"><img src="img/${src}.webp" alt="${alt}" ${lazy ? 'loading="lazy"' : ''} decoding="async"></span></span>`; };
 const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.500 2H10v6.500" fill="none" stroke="currentColor" stroke-width="1.800"/></svg>';
 
 /* ---------- drawings ---------- */
@@ -36,14 +38,13 @@ const EMBLEMS = {
 const emblem = (id) => `<svg class="emb ${id}" viewBox="0 0 48 48" aria-hidden="true">${EMBLEMS[id]}</svg>`;
 
 function shop(p, i) {
-  const pic = (k, alt) => `<img src="img/${p.id}-${k}.webp" alt="${alt}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`;
   const into = `button type="button" data-in="${p.id}" tabindex="-1" aria-label="${t(TEXT.enter)}: ${t(p.title)}"`;
   const board = p.id === 'map';
   return `<article class="stop ${board ? 'board' : ''}" style="--i:${i};--c:${p.color};--wall:${p.wall}">
     ${lamp}
     <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>${emblem(p.id)}
-      <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${board ? '<div style="height:5cqw"></div>' : '<div class="awn"></div>'}
-      <div class="front"><${into} class="win">${pic('w', t(p.title))}</button>${board ? '' : `<${into} class="door">${pic('d', '')}</button>`}</div></div>
+      <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${board ? '' : '<div class="awn"></div>'}
+      <div class="front"><${into} class="win">${board ? `<img src="img/map-m.webp" alt="${t(p.title)}" loading="lazy" decoding="async">` : device(`${p.id}-w`, t(p.title), i > 1) + device(`${p.id}-d`, '', i > 1)}</button></div></div>
       <div class="pool"></div><div class="mirror" aria-hidden="true" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div></div>
     <div class="txt"><p class="num"><b dir="ltr">${i + 1} / ${PROJECTS.length}</b>${t(p.who)}</p><h2>${t(p.title)}</h2><p class="what">${t(p.text)}</p><p class="tech">${p.tech.split(', ').map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>
       <div class="go"><button type="button" class="btn" data-in="${p.id}">${t(TEXT.enter)}${ARROW}</button><a class="btn line" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}</a></div></div>
@@ -81,6 +82,7 @@ function render() {
   document.querySelectorAll('[data-two]').forEach((e) => { e.innerHTML = two(t(TEXT[e.dataset.two])); });
   $('band').innerHTML = BAND.map((row) => `<div>${[...row, ...row, ...row].map((w) => `<span>${t(w)}</span>`).join('')}</div>`).join('');
   $('theme').setAttribute('aria-label', t(TEXT.theme[theme]));
+  $('badge').querySelector('button').setAttribute('aria-label', t(TEXT.badge));
   $('lang').textContent = L ? 'العربية' : 'English';
   $('lang').lang = L ? 'ar' : 'en';
   $('track').innerHTML = PROJECTS.map(shop).join('') + posterWall(PROJECTS.length);
@@ -110,7 +112,7 @@ function power(on) {
 /* ---------- walking ---------- */
 const N = PROJECTS.length + 1, street = $('street'), track = $('track'), sky = document.querySelector('.sky'), intro = $('intro');
 const HERO = 1.1, SEG = 1.05; // screens of scroll for the opening, and for each step between shops
-const cam3 = { x: 0, s: 1, dir: 1 }; // where the camera is, for the people and the car in life.js
+const cam3 = { x: 0, s: 1, dir: 1, h: 0 }; // where the camera is, for the people and the car in life.js
 const lite = root.classList.contains('lite'); // phones: same street, fewer effects (see the end of life.css)
 let calm = false, then = 0, vw = 0, vh = 0, pitch = 0, cur = 0, focus = 0, wide = .42, raf = 0, last = -1;
 const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -144,7 +146,7 @@ function draw(ms = performance.now()) {
     const wideCam = vw / 2 / wide - (vw > vh ? 0 : pitch * .16);
     const x = wideCam + (focus - wideCam) * h + cam * pitch;
     const dir = L ? 1 : -1;
-    cam3.x = x; cam3.s = s; cam3.dir = dir;
+    cam3.x = x; cam3.s = s; cam3.dir = dir; cam3.h = h;
     track.style.transform = `translateX(${dir * (vw / 2 - x * s)}px) scale(${s})`;
     $('far').style.transform = `translateX(${-(cam * vw * .22 + h * vw * .06)}px)`;
     sky.style.setProperty('--n', Math.min(1, (cam + h * .4) / (N - 1.6)).toFixed(3));
@@ -227,7 +229,7 @@ const at = (id) => PROJECTS.findIndex((p) => p.id === id);
 function furnish(id) {
   const i = at(id), p = PROJECTS[i], r = ROOMS[id], next = PROJECTS[(i + 1) % PROJECTS.length];
   const [first, ...rest] = r.pics;
-  const shot = (n) => `<figure class="${/-(d|2|3)$/.test(n) ? 'tall' : ''}"><img src="img/${n}.webp" alt="${t(p.title)}" decoding="async"></figure>`;
+  const shot = (n) => (id === 'map' ? `<figure><img src="img/${n}.webp" alt="${t(p.title)}" decoding="async"></figure>` : device(n, t(p.title)));
   room.style.cssText = `--c:${p.color}`;
   room.dataset.id = id;
   room.setAttribute('aria-label', t(p.title));
@@ -244,12 +246,10 @@ function furnish(id) {
 }
 // zoom the street towards the door of shop i; back = true plays it the other way
 function through(i, back) {
-  const stop = track.children[i], door = stop.querySelector('.door') || stop.querySelector('.win');
+  const stop = track.children[i], door = stop.querySelector('.lap .scr') || stop.querySelector('.win');
   const b = door.getBoundingClientRect(), o = scene.getBoundingClientRect();
   scene.style.transformOrigin = `${b.x - o.x + b.width / 2}px ${b.y - o.y + b.height / 2}px`;
-  const leaf = stop.querySelector('.door img');
   const o1 = { duration: back ? 520 : 780, easing: back ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.6,0,.7,.4)', direction: back ? 'reverse' : 'normal' };
-  leaf?.animate([{ transform: 'perspective(500px) rotateY(0)' }, { transform: `perspective(500px) rotateY(${L ? 78 : -78}deg)`, offset: .55 }, { transform: `perspective(500px) rotateY(${L ? 78 : -78}deg)` }], o1);
   return scene.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: .35 }, { transform: 'scale(4.200)' }], o1).finished.catch(() => {});
 }
 let busy = false;

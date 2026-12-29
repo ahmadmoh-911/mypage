@@ -20,6 +20,9 @@ const TEXT = {
   why: ['ليش انعمل', 'Why it was made'],
   does: ['شو بيعمل', 'What it does'],
   browse: ['قلّب البوسترات', 'Browse the posters'],
+  badge: ['باجة أحمد. اسحبها، أو اكبس عليها لتقلبها.', 'Ahmed’s badge. Pull it, or press it to turn it over.'],
+  badgeWork: ['أمن سيبراني وتطوير أنظمة', 'Cybersecurity and systems'],
+  badgeStudy: ['هندسة أنظمة حاسوب، جامعة الأزهر، غزة', 'Computer systems engineering, Al-Azhar University, Gaza'],
   prev: ['السابق', 'Previous'],
   next: ['التالي', 'Next'],
   close: ['إغلاق', 'Close'],
@@ -139,6 +142,6 @@ const ROOMS = {
       ['كل واحد قال «أنا معها» بصوته ضوّى جزء، والكل شافه بنفس اللحظة.', 'Each person who said “I’m with her” aloud lit a part, and everyone saw it at the same moment.'],
       ['لوحة تحكم محمية فيها الأرقام وتوقع آخر الحملة.', 'A protected dashboard with the numbers and a forecast for the end of the campaign.'],
     ],
-    pics: ["map-w"],
+    pics: ["map-m"],
   },
 };

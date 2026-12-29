@@ -11,7 +11,7 @@
 .kite{translate:calc(var(--tx)*-26px) calc(var(--ty)*-16px)}
 .txt{translate:calc(var(--tx)*-7px) calc(var(--ty)*-4px)}
 .intro h1{translate:calc(var(--tx)*-9px) calc(var(--ty)*-5px)}
-.track .shell{transform-style:preserve-3d;transform-origin:50% 100%;transform:perspective(190cqw) rotateY(calc(var(--tx)*5deg)) rotateX(calc(var(--ty)*-1.2deg))}
+.track .shell{transform-style:preserve-3d;transform-origin:50% 100%;transform:perspective(190cqw) rotateY(calc(var(--tx)*1.2deg))}
 .track .sign{transform:translateZ(2.5cqw)}.track .awn{transform:translateZ(3cqw)}.track .emb{transform:translateZ(6cqw)}
 
 /* neon drawings */
@@ -149,3 +149,57 @@
 .lite :is(.win,.door) img{animation:none!important;transition:none}
 .lite header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .lite header:is(.solid,.on){background:var(--bg2)}
+
+/* the devices: --u is one unit, a laptop is 54 wide and a phone 14.4 */
+.lap,.phone{display:block;flex:none;position:relative}
+.scr{display:block;overflow:hidden;background:#050506}
+.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.lap{width:calc(54*var(--u))}
+.lap .scr{margin-inline:calc(1.6*var(--u));aspect-ratio:1.66;border:calc(.8*var(--u)) solid #050506;border-top-width:calc(1.2*var(--u));border-radius:calc(1.5*var(--u)) calc(1.5*var(--u)) 0 0;box-shadow:0 0 0 calc(.16*var(--u)) #6d6d75}
+.lap::after{content:"";display:block;height:calc(1.5*var(--u));border-radius:calc(.2*var(--u)) calc(.2*var(--u)) calc(1.3*var(--u)) calc(1.3*var(--u));background:linear-gradient(90deg,#0000 43%,#85858d 43% 57%,#0000 57%) 0 0/100% 40% no-repeat,linear-gradient(#e3e3e7,#8e8e96)}
+.phone{width:calc(14.4*var(--u));border-radius:calc(2.3*var(--u));padding:calc(.55*var(--u));background:#050506;box-shadow:0 0 0 calc(.18*var(--u)) #7b7b84}
+.phone .scr{aspect-ratio:.47;border-radius:calc(1.8*var(--u))}
+.win{--u:1cqw;border-radius:1.2cqw}
+.stop:not(.board) .win{height:39.4cqw;display:flex;justify-content:center;align-items:flex-end;gap:4.5cqw;padding:0 0 2.6cqw;background:linear-gradient(#0000 calc(100% - 2.8cqw),#0007 0 calc(100% - 2.4cqw),#2b2b31 0),#0d0d10}
+.stop:not(.board).lit .win{background:linear-gradient(#0000 calc(100% - 2.8cqw),#0007 0 calc(100% - 2.4cqw),color-mix(in oklab,var(--glow) 30%,#2b2b31) 0),radial-gradient(60% 90% at 50% 0,color-mix(in oklab,var(--glow) 45%,#17171b),#121215)}
+.stop:not(.board) .front{height:44cqw}
+.board .roof{height:9cqw}.board .front{height:69cqw;padding-inline:7cqw}.board .win{height:64.5cqw}.board .emb{top:-8.5cqw}
+.lit .win img[src*=map]{filter:none}
+.show .lap{--u:calc(min(940px,100vw - 40px)/54);margin-inline:auto}
+.phones .phone{--u:calc(min(270px,42vw)/14.4)}.phones .phone:nth-child(2){margin-top:56px}
+
+/* the badge */
+.badge{--at:9;--long:128;position:absolute;inset:0;z-index:5;pointer-events:none}
+.badge>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.badge>svg path{stroke:#c47d00;stroke-width:15}.badge>svg path+path{stroke:var(--acc);stroke-width:11}
+.badge button{position:absolute;left:0;top:0;width:158px;height:232px;border:0;padding:0;background:none;color:#131316;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 0;transform-style:preserve-3d;font-size:158px}
+.held button{cursor:grabbing}
+.clip{position:absolute;left:50%;top:-.05em;width:.14em;height:.15em;margin-left:-.07em;border-radius:.03em;background:linear-gradient(90deg,#8e8e96,#f1f1f4 45%,#85858d);transform:translateZ(1px)}
+.front-side,.back-side{position:absolute;inset:.06em 0 0;border-radius:.09em;background:#f3f1ec;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 .08em .2em #0007}
+.back-side{transform:rotateY(180deg);justify-content:center;gap:.12em;background:#17171b;color:#f3f1ec;box-shadow:inset 0 0 0 1px #ffffff2e}
+.back-side svg{width:.36em}
+.hole{width:.24em;height:.045em;border-radius:1em;background:#0d0d10;margin-top:.07em}
+.face{width:.54em;height:.54em;margin-top:.06em;border-radius:.07em;overflow:hidden;background:#17171b;display:grid;place-items:center}
+.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}.face svg{width:.24em}
+.badge b{font-size:.106em;font-weight:700;line-height:1.3;margin-top:.5em}
+.badge em{font-style:normal;font-weight:600;font-size:.064em;line-height:1.35;margin-top:.25em;color:#a35f00}
+.badge small{font-size:.06em;font-weight:400;line-height:1.45;padding-inline:1.2em;margin-top:.3em}
+.back-side small{font-size:.08em}
+.opening .badge{opacity:0}.opened .badge{opacity:1}
+header{background:var(--bg2);border-color:var(--line)} /* the strap comes out from under it */
+.intro h1{font-size:min(8.2vw,20svh)!important;white-space:nowrap}
+[dir=rtl] .intro h1{font-size:min(10.6vw,20svh)!important}
+.board .bld{--b:min(46vw,74svh,700px)}
+@media(max-aspect-ratio:1/1){
+ .badge{--at:50;--long:82}.badge button{width:116px;height:170px;font-size:116px}
+ .intro{inset-block-start:280px!important}
+ [dir] .intro h1{font-size:11.2vw!important;white-space:nowrap;line-height:1.2!important}
+ [dir][dir=rtl] .intro h1{font-size:13vw!important;padding-bottom:.1em!important}
+ .intro h1 b{display:inline!important}
+ .board .bld{--b:min(92vw,50svh)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+ .badge{--long:66}.badge button{width:86px;height:126px;font-size:86px}
+ .intro{inset-block-start:206px!important}.intro p{font-size:14px;line-height:1.55;margin-top:4px}#power{margin-top:10px;min-height:44px}
+ .board .bld{--b:min(92vw,40svh)}.board .emb{display:none}
+}

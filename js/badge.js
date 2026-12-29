@@ -1,0 +1,114 @@
+// The ID badge that hangs from the top on a strap: pull it, throw it, spin it. A click turns it over.
+// To add the photo: put a square picture at img/me.webp and set PHOTO to 'img/me.webp'.
+{
+const PHOTO = '';
+const { cam, isCalm } = window.STREET;
+const box = document.getElementById('badge'), card = box.querySelector('button'), strap = box.querySelectorAll(':scope > svg path');
+box.querySelector('.face').innerHTML = PHOTO ? `<img src="${PHOTO}" alt="" draggable="false">` : '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1 23 12H12Z" fill="#ff5b4d"/><path d="M12 1 1 12h11Z" fill="#ffb020"/><path d="M12 29 1 12h11Z" fill="#17b897"/><path d="M12 29 23 12H12Z" fill="#ffb020"/></svg>';
+
+let W, H, ax, L, w, h; // screen, where the strap is tied, its length, the card
+let x, y, vx = 0, vy = 0, a = 0, va = 0, r = 0, vr = 0; // the clip on top of the card, its lean, its turn (radians, degrees)
+let side = 0, hold = null, raf = 0, last = 0, spare = 0;
+const G = 2400, K = 190; // weight, and how springy the strap is
+const lim = (v, m) => Math.max(-m, Math.min(m, v));
+
+function fit() {
+  W = box.clientWidth; H = box.clientHeight; w = card.offsetWidth; h = card.offsetHeight;
+  const css = getComputedStyle(box), at = parseFloat(css.getPropertyValue('--at')) / 100;
+  ax = W * (document.documentElement.dir === 'rtl' ? at : 1 - at);
+  L = parseFloat(css.getPropertyValue('--long'));
+}
+function step(dt) {
+  if (hold) {
+    // the hand moves the card; the strap lets it go only so far
+    let tx = hold.x - hold.dx, ty = hold.y - hold.dy;
+    const d = Math.hypot(tx - ax, ty), far = L + Math.min(W, H) * .45;
+    if (d > far) { tx = ax + (tx - ax) * far / d; ty *= far / d; }
+    const e = 1 - Math.exp(-dt * 38), ox = x, oy = y;
+    x += (tx - x) * e; y += (ty - y) * e;
+    vx += ((x - ox) / dt - vx) * .2; vy += ((y - oy) / dt - vy) * .2;
+  } else {
+    const d = Math.hypot(x - ax, y) || 1, pull = d > L ? K * (d - L) : 0;
+    vx += (-(x - ax) / d * pull - vx * 1.5) * dt;
+    vy += (G - y / d * pull - vy * 1.7) * dt;
+    vx = lim(vx, 3200); vy = lim(vy, 3200);
+    x += vx * dt; y += vy * dt;
+    // it bounces off the edges instead of flying away
+    if (y < 30) { y = 30; vy = Math.abs(vy) * .45; }
+    if (x < w * .3 || x > W - w * .3) { x = x < W / 2 ? w * .3 : W - w * .3; vx *= -.5; vr += vx * .4; }
+  }
+  const lean = hold ? lim(-vx * .0005 - (x - ax) * .0006, .6) : -Math.atan2(x - ax, Math.max(y, L * .5));
+  va += ((lean - a) * 150 - va * 8) * dt; a += va * dt;
+  const rest = side + 360 * Math.round((r - side) / 360); // it always comes to rest facing you, on the side you chose
+  vr += ((rest - r) * (hold ? 14 : 42) - vr * (hold ? 5 : 2.6)) * dt; r += vr * dt;
+}
+function paint() {
+  const up = isCalm() ? 0 : cam.h * (H * .5 + h); // walking down the street pulls it up and away
+  box.style.visibility = up > H * .5 + h - 2 ? 'hidden' : '';
+  card.style.transform = `translate(${x - w / 2}px,${y - up}px) rotate(${a}rad) perspective(700px) rotateX(${lim(-vy * .009, 22)}deg) rotateY(${r}deg)`;
+  const slack = Math.max(0, L - Math.hypot(x - ax, y)), end = y - up;
+  const d = `M${ax} ${-20 - up}Q${(ax + x) / 2 + slack * .5 * Math.sign(x - ax || 1)} ${end / 2 - up / 2 + slack * .7} ${x} ${end + 2}`;
+  strap.forEach((p) => p.setAttribute('d', d));
+}
+let lastUp = -1;
+function tick(ms) {
+  raf = 0;
+  spare = Math.min(.05, spare + (last ? (ms - last) / 1000 : .016)); last = ms;
+  for (; spare > 1 / 120; spare -= 1 / 120) step(1 / 120);
+  paint();
+  const still = !hold && Math.abs(vx) + Math.abs(vy) < 3 && Math.abs(va) < .01 && Math.abs(vr) < 1 && Math.abs(a) < .01 && Math.abs(r - side - 360 * Math.round((r - side) / 360)) < .5;
+  if (still && lastUp === cam.h) { last = 0; return; } // hanging quietly costs nothing
+  lastUp = cam.h;
+  wake();
+}
+function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(tick); }
+function hang() { fit(); x = ax; y = L + G / K; vx = vy = va = a = 0; paint(); }
+
+let moved = 0, dragged = false;
+card.addEventListener('pointerdown', (e) => {
+  if (isCalm() || e.button) return;
+  const b = box.getBoundingClientRect();
+  hold = { id: e.pointerId, x: e.clientX - b.x, y: e.clientY - b.y, ox: b.x, oy: b.y };
+  hold.dx = hold.x - x; hold.dy = hold.y - y;
+  moved = 0; dragged = false;
+  card.setPointerCapture(e.pointerId); box.classList.add('held'); wake();
+});
+card.addEventListener('pointermove', (e) => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const nx = e.clientX - hold.ox, ny = e.clientY - hold.oy;
+  vr += (nx - hold.x) * 9; // sideways movement turns it
+  moved += Math.abs(nx - hold.x) + Math.abs(ny - hold.y);
+  hold.x = nx; hold.y = ny;
+  if (moved > 6) dragged = true;
+  wake();
+});
+const drop = (e) => {
+  if (!hold || e.pointerId !== hold.id) return;
+  hold = null; box.classList.remove('held');
+  if (dragged) vr += lim(vx * .55, 1100);
+  wake();
+};
+card.addEventListener('pointerup', drop);
+card.addEventListener('pointercancel', drop);
+card.addEventListener('click', () => {
+  if (dragged) { dragged = false; return; }
+  side = side ? 0 : 180;
+  if (isCalm()) { r = side; paint(); return; }
+  vr += side ? 260 : -260; vy -= 260; wake();
+});
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', () => { if (box.clientWidth !== W) hang(); wake(); });
+new MutationObserver(() => { hang(); wake(); }).observe(document.documentElement, { attributeFilter: ['dir'] });
+document.addEventListener('visibilitychange', () => { last = 0; wake(); });
+
+hang();
+if (!isCalm()) {
+  // it drops in once, after the opening
+  y = -h; x = ax + (document.documentElement.dir === 'rtl' ? 60 : -60); paint();
+  const go = () => { last = 0; wake(); };
+  if (document.documentElement.classList.contains('opening')) {
+    const o = new MutationObserver(() => { if (document.documentElement.classList.contains('opened')) { o.disconnect(); setTimeout(go, 500); } });
+    o.observe(document.documentElement, { attributeFilter: ['class'] });
+  } else go();
+}
+}
