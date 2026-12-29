@@ -5,7 +5,7 @@ const box = document.getElementById('badge'), card = box.querySelector('button')
 
 let W, H, ax, L, w, h, gap, hook; // screen, where the strap is tied, its length, the card, how far apart the two straps start, the metal clasp
 let x, y, vx = 0, vy = 0, a = 0, va = 0, r = 0, vr = 0; // the clip on top of the card, its lean, its turn (radians, degrees)
-let side = 0, hold = null, raf = 0, last = 0, spare = 0;
+let side = 0, hold = null, raf = 0, last = 0, spare = 0, air = 0;
 const G = 2400, K = 190; // weight, and how springy the strap is
 const lim = (v, m) => Math.max(-m, Math.min(m, v));
 
@@ -16,6 +16,7 @@ function fit() {
   L = parseFloat(css.getPropertyValue('--long')); gap = parseFloat(css.getPropertyValue('--gap')); hook = w * .27;
 }
 function step(dt) {
+  air += dt;
   if (hold) {
     // the hand moves the card; the strap lets it go only so far
     let tx = hold.x - hold.dx, ty = hold.y - hold.dy;
@@ -26,7 +27,8 @@ function step(dt) {
     vx += ((x - ox) / dt - vx) * .2; vy += ((y - oy) / dt - vy) * .2;
   } else {
     const d = Math.hypot(x - ax, y) || 1, pull = d > L ? K * (d - L) : 0;
-    vx += (-(x - ax) / d * pull - vx * 1.5) * dt;
+    const breeze = Math.sin(air * 1.35) * 7 * G / L; // left on its own, it sways about 7px each way
+    vx += (breeze - (x - ax) / d * pull - vx * 1.5) * dt;
     vy += (G - y / d * pull - vy * 1.7) * dt;
     vx = lim(vx, 3200); vy = lim(vy, 3200);
     x += vx * dt; y += vy * dt;
@@ -37,7 +39,7 @@ function step(dt) {
   const lean = hold ? lim(-vx * .0005 - (x - ax) * .0006, .6) : -Math.atan2(x - ax, Math.max(y, L * .5));
   va += ((lean - a) * 150 - va * 8) * dt; a += va * dt;
   const rest = side + 360 * Math.round((r - side) / 360); // it always comes to rest facing you, on the side you chose
-  vr += ((rest - r) * (hold ? 14 : 42) - vr * (hold ? 5 : 2.6)) * dt; r += vr * dt;
+  vr += ((rest + (hold ? 0 : Math.sin(air * 1.35 - .9) * 6) - r) * (hold ? 14 : 42) - vr * (hold ? 5 : 2.6)) * dt; r += vr * dt;
 }
 function paint() {
   const up = isCalm() ? 0 : cam.h * (H * .5 + h); // walking down the street pulls it up and away
@@ -57,15 +59,16 @@ function paint() {
     p.setAttribute('d', `M${top} ${-24 - up}Q${(top + foot) / 2 + s * (2 + slack * .5)} ${(end - up) / 2 + slack * .6} ${foot} ${end + 3}`);
   });
 }
-let lastUp = -1;
+let lastUp = -1, quiet = 0;
 function tick(ms) {
   raf = 0;
   spare = Math.min(.05, spare + (last ? (ms - last) / 1000 : .016)); last = ms;
   for (; spare > 1 / 120; spare -= 1 / 120) step(1 / 120);
   paint();
-  const still = !hold && Math.abs(vx) + Math.abs(vy) < 3 && Math.abs(va) < .01 && Math.abs(vr) < 1 && Math.abs(a) < .01 && Math.abs(r - side - 360 * Math.round((r - side) / 360)) < .5;
-  if (still && lastUp === cam.h) { last = 0; return; } // hanging quietly costs nothing
+  // out of sight and nobody scrolling: stop until the next scroll
+  quiet = box.style.visibility && lastUp === cam.h ? quiet + 1 : 0;
   lastUp = cam.h;
+  if (quiet > 40) { quiet = 0; last = 0; return; }
   wake();
 }
 function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(tick); }

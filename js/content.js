@@ -21,7 +21,6 @@ const TEXT = {
   does: ['شو بيعمل', 'What it does'],
   browse: ['قلّب البوسترات', 'Browse the posters'],
   badge: ['باجة أحمد. اسحبها، أو اكبس عليها لتقلبها.', 'Ahmed’s badge. Pull it, or press it to turn it over.'],
-  badgeWork: ['أمن سيبراني وتطوير أنظمة', 'Cybersecurity and systems'],
   badgeTitle: ['مهندس أنظمة حاسوب', 'Computer systems engineer'],
   badgeStudy: ['جامعة الأزهر، غزة', 'Al-Azhar University, Gaza'],
   badgeScan: ['صوّر الكود وافتح الموقع', 'Scan to open this site'],
