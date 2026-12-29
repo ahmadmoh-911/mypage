@@ -23,6 +23,7 @@
 .emb.sanabel{transform-origin:50% 100%;animation:swing 4.2s ease-in-out infinite alternate}
 .emb.map path:last-child{transform-origin:50% 42%;animation:burn 1.3s ease-in-out infinite alternate}
 .emb :is(.w1,.w2){animation:wave 2.4s ease-in-out infinite}.emb .w2{animation-delay:.35s}
+.emb.sound{transform-origin:50% 0;animation:swing 3.8s ease-in-out infinite alternate}
 .emb .tick{stroke-dasharray:22;animation:tick 4.5s ease-in-out infinite}
 @keyframes wave{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes tick{0%,8%{stroke-dashoffset:22}30%,100%{stroke-dashoffset:0}}
@@ -170,6 +171,7 @@
 .show .lap{--u:calc(min(940px,100vw - 40px)/54);margin-inline:auto}
 .phones .phone{--u:calc(min(270px,42vw)/14.4)}.phones .phone:nth-child(2){margin-top:56px}
 .phones .lap{--u:calc(min(500px,43vw)/54)}
+.phones.three .phone{--u:calc(min(250px,27vw)/14.4)}
 @media(max-width:760px){.phones:has(.lap){flex-direction:column;align-items:center;gap:28px}.phones .lap{--u:calc((100vw - 40px)/54)}}
 
 /* the badge: everything on it is measured in em, and 1em is the width of the card */

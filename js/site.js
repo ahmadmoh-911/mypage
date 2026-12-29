@@ -34,6 +34,7 @@ const EMBLEMS = {
   beauty: '<path d="M16 24h16v19H16zM18 24v-6h12v6M20 18V9l8-5v14"/><path d="M16 31h16" opacity=".55"/>',
   sanabel: '<path d="M24 45V12"/><path d="M24 12q-5-4 0-9 5 5 0 9M24 21q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9M24 31q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9"/>',
   net: '<path d="M6 30h36v12H6z"/><path d="M13 36h.1M20 36h.1M28 36h7"/><path d="M24 30v-6"/><path class="w1" d="M18 19q6-6 12 0"/><path class="w2" d="M12.500 13q11.500-11 23 0"/>',
+  sound: '<path d="M7 32v-7a17 17 0 0 1 34 0v7"/><path d="M7 28h7v15H9q-4-1-4-7t2-8zM41 28h-7v15h5q4-1 4-7t-2-8z"/>',
   laptop: '<path d="M9 8h30v23H9zM3 38h42l-4-7H7z"/><path class="tick" d="M17 19l5 5 9-10"/>',
   map: '<path d="M18 44V24h12v20zM24 24v-4"/><path d="M24 20q-8-6 0-16 8 10 0 16z"/>',
 };
@@ -229,7 +230,7 @@ const room = $('room'), scene = document.querySelector('.scene');
 const at = (id) => PROJECTS.findIndex((p) => p.id === id);
 function furnish(id) {
   const i = at(id), p = PROJECTS[i], r = ROOMS[id], next = PROJECTS[(i + 1) % PROJECTS.length];
-  const [first, ...rest] = r.pics;
+  const phones = id === 'sound', [first, ...others] = r.pics, rest = phones ? r.pics : others; // SoundHub only has phone screens
   const shot = (n) => (id === 'map' ? `<figure><img src="img/${n}.webp" alt="${t(p.title)}" decoding="async"></figure>` : device(n, t(p.title)));
   room.style.cssText = `--c:${p.color}`;
   room.dataset.id = id;
@@ -237,10 +238,10 @@ function furnish(id) {
   room.innerHTML = `<div class="bar"><button type="button" class="btn line" data-leave>${t(TEXT.leave)}</button></div>
     <div class="inside">
       <header><div class="plate" style="font-family:'${p.font}',Alexandria">${emblem(id)}<h2>${t(p.sign)}</h2></div><p>${t(p.who)}</p></header>
-      <div class="show">${shot(first)}</div>
+      ${phones ? '' : `<div class="show">${shot(first)}</div>`}
       <div class="tell"><section><h3>${t(TEXT.why)}</h3><p>${t(r.why)}</p></section>
         <section><h3>${t(TEXT.does)}</h3><ul>${r.does.map((d) => `<li>${t(d)}</li>`).join('')}</ul></section></div>
-      ${rest.length ? `<div class="phones">${rest.map(shot).join('')}</div>` : ''}
+      ${rest.length ? `<div class="phones${phones ? ' three' : ''}">${rest.map(shot).join('')}</div>` : ''}
       <div class="out"><a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}${ARROW}</a><button type="button" class="btn line" data-next="${next.id}">${t(TEXT.nextShop)}: ${t(next.title)}</button></div>
     </div>`;
   room.scrollTop = 0;

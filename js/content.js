@@ -64,6 +64,11 @@ const PROJECTS = [
     who: ['أداة مجانية ومفتوحة', 'A free, open source tool'],
     text: ['صفحة وحدة بتقلك كيف النت عندك: علامة من 100، والسرعة، والانقطاعات، ومين متصل على الشبكة.', 'One page that tells you how your internet is doing: a score out of 100, speed, outages, and who is on your network.'],
     tech: 'Python, JavaScript, Windows', link: 'https://github.com/ahmadmoh-911/home-network-dashboard', open: ['شوفه على GitHub', 'See it on GitHub'] },
+  { id: 'sound', color: '#e8590c', font: 'Lalezar', wall: '#a88a86', roof: 'laundry', win: ['sound-2', 'sound-d', 'sound-3'],
+    sign: ['مركز الصوت', 'SoundHub'], title: ['مركز الصوت', 'SoundHub'],
+    who: ['تطبيق أندرويد مجاني', 'A free Android app'],
+    text: ['كل سماعة أو سبيكر إله إعدادات صوت خاصة فيه، وبتتفعّل لحالها أول ما تشبكه.', 'Every headphone and speaker gets its own sound settings, switched on by themselves the moment it connects.'],
+    tech: 'Kotlin, Jetpack Compose, Bluetooth', link: 'https://github.com/ahmadmoh-911/SoundHub', open: ['شوفه على GitHub', 'See it on GitHub'] },
   { id: 'laptop', color: '#1d62d0', font: 'Rakkas', wall: '#8f7fb4', roof: 'rooms', win: ['laptop-w'],
     sign: ['فحص اللابتوب', 'Laptop Checker'], title: ['فحص اللابتوب', 'Laptop Checker'],
     who: ['أداة مجانية ومفتوحة', 'A free, open source tool'],
@@ -155,6 +160,15 @@ const ROOMS = {
       ['فحص سرعة بكبسة، وبتقدر تفتح اللوحة من الجوال.', 'A one-tap speed test, and you can open the dashboard from your phone.'],
     ],
     pics: ["net-1", "net-2", "net-3"],
+  },
+  sound: {
+    why: ['الإعداد اللي بيطلع حلو عالسماعة بيطلع مش مزبوط عالسبيكر. فبدل ما تعدّل كل مرة، التطبيق بيتذكر لكل جهاز إعداداته.', 'What sounds good on earphones sounds wrong on a speaker. Instead of adjusting it every time, the app remembers the settings for each device.'],
+    does: [
+      ['معادل صوت وبيز وصوت محيطي لكل جهاز لحاله، ومعهم قوالب جاهزة.', 'Equalizer, bass and surround for each device, with ready presets.'],
+      ['أول ما تشبك السماعة، إعداداتها بتشتغل لحالها.', 'The moment you connect, that device’s settings switch on by themselves.'],
+      ['البطارية وآخر اتصال وقديش استعملت كل جهاز.', 'Battery, last connection and how much you used each device.'],
+    ],
+    pics: ["sound-d", "sound-2", "sound-3"],
   },
   laptop: {
     why: ['لما تشتري لابتوب مستعمل، بتعتمد على كلام البايع. هاي الأداة بتقرأ الأرقام من الجهاز نفسه وبتقارنها باللي انحكالك.', 'Buying a used laptop means trusting the seller’s word. This tool reads the numbers from the machine itself and compares them with what you were told.'],
