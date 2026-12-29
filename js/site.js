@@ -33,6 +33,8 @@ const EMBLEMS = {
   store: '<path d="M24 17c0-4 5-4 5-8a5 5 0 0 0-10 0"/><path d="M24 17 4 32q-2 5 3 5h34q5 0 3-5z"/>',
   beauty: '<path d="M16 24h16v19H16zM18 24v-6h12v6M20 18V9l8-5v14"/><path d="M16 31h16" opacity=".55"/>',
   sanabel: '<path d="M24 45V12"/><path d="M24 12q-5-4 0-9 5 5 0 9M24 21q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9M24 31q-9 0-9-9 8 0 9 9 1-9 9-9 0 9-9 9"/>',
+  net: '<path d="M6 30h36v12H6z"/><path d="M13 36h.1M20 36h.1M28 36h7"/><path d="M24 30v-6"/><path class="w1" d="M18 19q6-6 12 0"/><path class="w2" d="M12.500 13q11.500-11 23 0"/>',
+  laptop: '<path d="M9 8h30v23H9zM3 38h42l-4-7H7z"/><path class="tick" d="M17 19l5 5 9-10"/>',
   map: '<path d="M18 44V24h12v20zM24 24v-4"/><path d="M24 20q-8-6 0-16 8 10 0 16z"/>',
 };
 const emblem = (id) => `<svg class="emb ${id}" viewBox="0 0 48 48" aria-hidden="true">${EMBLEMS[id]}</svg>`;
@@ -44,7 +46,7 @@ function shop(p, i) {
     ${lamp}
     <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>${emblem(p.id)}
       <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${board ? '' : '<div class="awn"></div>'}
-      <div class="front"><${into} class="win">${board ? `<img src="img/map-m.webp" alt="${t(p.title)}" loading="lazy" decoding="async">` : device(`${p.id}-w`, t(p.title), i > 1) + device(`${p.id}-d`, '', i > 1)}</button></div></div>
+      <div class="front"><${into} class="win">${board ? `<img src="img/map-m.webp" alt="${t(p.title)}" loading="lazy" decoding="async">` : (p.win || [`${p.id}-w`, `${p.id}-d`]).map((n, k) => device(n, k ? '' : t(p.title), i > 1)).join('')}</button></div></div>
       <div class="pool"></div><div class="mirror" aria-hidden="true" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div></div>
     <div class="txt"><p class="num"><b dir="ltr">${i + 1} / ${PROJECTS.length}</b>${t(p.who)}</p><h2>${t(p.title)}</h2><p class="what">${t(p.text)}</p><p class="tech">${p.tech.split(', ').map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>
       <div class="go"><button type="button" class="btn" data-in="${p.id}">${t(TEXT.enter)}${ARROW}</button><a class="btn line" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}</a></div></div>
@@ -92,6 +94,7 @@ function render() {
   $('facts').innerHTML = FACTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('');
   $('tools').innerHTML = TOOLS.map(([a, b]) => `<li><b>${t(a)}</b><span ${Array.isArray(b) ? '' : 'dir="ltr"'}>${t(b)}</span></li>`).join('');
   $('empty').innerHTML = `<div class="shell" style="--c:#2ec4b6;--wall:#a183c4">${roof('laundry')}<div class="upper">${uppers(2)}</div><div class="sign" style="font-family:Lalezar">${t(TEXT.emptySign)}</div><div class="awn"></div><div class="front"><span class="win"><svg viewBox="0 0 120 200"><path d="M60 4 104 44 60 98 16 44Z" fill="#ffd166"/><path d="M60 4 104 44H60Z" fill="#e8505b"/><path d="M60 98 16 44h44Z" fill="#2ec4b6"/><path d="M60 98C40 120 82 134 58 156S66 186 52 198" fill="none" stroke="#2a1d57" stroke-width="2"/></svg></span><span class="door"><div class="wood"></div></span></div></div>`;
+  document.querySelector('[data-t=navDesign]').dataset.go = PROJECTS.length;
   for (const k of ['prev', 'next']) $(k).setAttribute('aria-label', t(TEXT[k]));
   $('close').textContent = t(TEXT.close);
   if (room.open) furnish(room.dataset.id);
