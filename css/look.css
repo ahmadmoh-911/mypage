@@ -26,8 +26,6 @@ header nav a{color:var(--dim)}header nav a:hover{color:var(--fg);text-decoration
 .sky::after{background:linear-gradient(#08080a,#0f0f12 60%,#19181c 90%)}
 .stars,.moon{display:none}
 .far path{fill:#17171b}.far g{fill:#ffc266;opacity:.4}
-.kite path{fill:none;stroke:#ffb020;stroke-width:2.5}.kite path:nth-of-type(4){stroke:#5fe3d0}.kite path:nth-of-type(3){stroke:#ff6b5b}.kite .tail{stroke:var(--fg)}
-.kite{filter:drop-shadow(0 0 7px #ffb02099)}
 .stop,.shell{--glow:color-mix(in oklab,var(--c),#fff 18%)}
 @supports(color:oklch(from red l c h)){.stop,.shell{--glow:oklch(from var(--c) .74 max(c,.16) h)}}
 .shell{--w:var(--wal);position:relative}
@@ -108,7 +106,6 @@ dialog::backdrop{background:#08080aee}
 [data-theme=light] .sky::before{background:radial-gradient(55vw 60svh at 90% 60%,#bfe3dc66,transparent),radial-gradient(60vw 60svh at 10% 90%,#ffd9a166,transparent),linear-gradient(#f1f0ec,#f8f7f4)}
 [data-theme=light] .sky::after{background:linear-gradient(#f1f0ec,#f6e6cc)}
 [data-theme=light] .far path{fill:#e1dfd8}[data-theme=light] .far g{fill:#c6c3ba;opacity:1}
-[data-theme=light] .kite{filter:none}[data-theme=light] .kite path{stroke:#131316}[data-theme=light] .kite path:nth-of-type(2),[data-theme=light] .kite path:nth-of-type(3),[data-theme=light] .kite path:nth-of-type(4){fill:var(--acc)}
 [data-theme=light] .roof :is(path){stroke-opacity:1}
 [data-theme=light] .roof :is([fill="#2a2150"],[fill="#25488f"]){fill:#55545a}[data-theme=light] .roof [stroke]{stroke:#77757c}
 [data-theme=light] .upper,[data-theme=light] .lit .upper{background:repeating-linear-gradient(#0000 0 5.1cqw,#0000000d 5.1cqw 5.3cqw),var(--w)}

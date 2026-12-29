@@ -103,8 +103,6 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 #power i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
 #power[aria-pressed=true] i{background:var(--red)}
 #power[aria-pressed=true] i::after{inset-inline-start:21px}
-.kite{position:absolute;z-index:2;width:clamp(44px,5.4vw,84px);top:46%;inset-inline-start:7%;will-change:transform}
-.kite .tail{stroke-dasharray:5 4}
 .stops{position:absolute;inset:auto 0 max(6px,calc(var(--road)*.08));z-index:4;display:flex;justify-content:center;gap:4px;opacity:0;transition:opacity .3s}
 .stops.show{opacity:1}
 .stops button{border:0;background:none;width:34px;height:44px;padding:0;display:grid;place-items:center}
@@ -119,15 +117,14 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
  .txt h2{font-size:clamp(34px,10.5vw,64px)}.txt .who{margin-top:2px}
  .txt .what{font-size:clamp(15px,4.1vw,20px);line-height:1.6;margin-top:6px}.txt .tech{font-size:14px;margin-top:4px}.txt .btn{margin-top:10px;min-height:44px}
  .intro{inset-block-start:88px}.intro h1{font-size:min(23vw,12svh)}
- .kite{top:49%;inset-inline-start:8%}
  .moon{top:47%;width:48px;height:48px;inset-inline-end:8%}
  .lamp,.road::after{display:none}
 }
-@media(max-aspect-ratio:1/1) and (max-height:680px){.txt .tech,.kite{display:none}}
+@media(max-aspect-ratio:1/1) and (max-height:680px){.txt .tech{display:none}}
 
 /* calm version: reduced motion or a very short window */
 .calm .scene{position:relative;height:auto;overflow:clip;padding-bottom:0}
-.calm .far,.calm .road,.calm .stops,.calm .kite,.calm .lamp,.calm #power{display:none}
+.calm .far,.calm .road,.calm .stops,.calm .lamp,.calm #power{display:none}
 .calm .intro{position:relative;inset:auto;padding-block:120px 40px}
 .calm .track{position:relative;width:auto;height:auto;transform:none!important}
 .calm .stop{position:relative;inset:auto;width:auto;height:auto;display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center;padding:48px max(20px,calc(50vw - 620px))}

@@ -5,7 +5,7 @@ const { cam, power, scene, isCalm, isDark, isInside } = window.STREET;
 const root = document.documentElement;
 const life = document.getElementById('life'), rain = document.getElementById('rain');
 
-/* ---------- the opening: a neon kite draws itself, flies to its place, and the street lights up ---------- */
+/* ---------- the opening: the name flickers on like a sign, flies to its place, and the street lights up ---------- */
 const open = document.getElementById('open');
 if (root.classList.contains('opening')) {
   try { sessionStorage.opened = 1; } catch { /* it will play again next time */ }
@@ -15,8 +15,9 @@ if (root.classList.contains('opening')) {
     done = true;
     clearTimeout(timer);
     ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((n) => removeEventListener(n, finish));
-    const a = open.firstElementChild.getBoundingClientRect(), b = document.getElementById('kite').getBoundingClientRect();
-    open.firstElementChild.style.transform = `translate(${b.x + b.width / 2 - a.x - a.width / 2}px,${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${b.width / a.width})`;
+    const name = open.firstElementChild, text = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    const a = text(name), b = text(document.querySelector('.intro h1'));
+    name.style.transform = `translate(${b.x + b.width / 2 - a.x - a.width / 2}px,${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${b.width / a.width})`;
     root.classList.add('opened');
     setTimeout(() => power(true), 350);
     setTimeout(() => root.classList.remove('opening', 'opened'), 1000);

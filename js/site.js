@@ -100,10 +100,11 @@ function render() {
 }
 
 /* ---------- lights ---------- */
-let allOn = false;
-const seen = new Set([0]);
+let allOn = !root.classList.contains('opening'); // the opening switches the street on when it ends
+const seen = new Set();
 function power(on) {
   allOn = on;
+  if (!on) seen.clear(); // off means off: shops light again one by one as you reach them
   $('power').setAttribute('aria-pressed', on);
   $('power').querySelector('span').textContent = t((on ? TEXT.powerOff : TEXT.powerOn)[theme]);
   [...$('track').children].forEach((s, i) => setTimeout(() => s.classList.toggle('lit', allOn || calm || seen.has(i)), on ? i * 130 : 0));
@@ -153,17 +154,14 @@ function draw(ms = performance.now()) {
     intro.style.opacity = 1 - h * 1.9;
     intro.style.transform = `translateY(${-h * vh * .35}px) scale(${1 + h * .5})`;
     intro.style.visibility = h > .55 ? 'hidden' : '';
-    const drift = cur * 1.7, k = $('kite');
-    const tall = vw < vh; // beside the text on wide screens, gone behind it on phones
-    k.style.transform = `translate(${dir * (Math.sin(drift) * vw * .012 + (tall ? 0 : h * vw * .325))}px,${Math.cos(drift * 1.3) * vh * .03 - h * vh * (tall ? .1 : .29)}px) rotate(${Math.sin(drift * 1.6) * 14 + (target - cur) * 40}deg)`;
-    k.style.opacity = tall ? 1 - h * 1.6 : 1;
+    if (!allOn && h < .3) seen.clear(); // back at the start, the switch and the street agree again
     const here = h > .8 ? Math.round(cam) : -1;
     [...track.children].forEach((e, j) => {
       const on = j === here && Math.abs(cam - j) < .3;
       e.classList.toggle('here', on);
       e.classList.toggle('away', Math.abs(cam - j) > (h < .98 ? 3 : 1.3)); // nobody can see it: do not draw it
       if (on && !seen.has(j)) seen.add(j);
-      if (seen.has(j) && !e.classList.contains('lit')) e.classList.add('lit');
+      if (!allOn) e.classList.toggle('lit', seen.has(j));
     });
     $('stops').classList.toggle('show', here >= 0);
     [...$('stops').children].forEach((b, j) => {

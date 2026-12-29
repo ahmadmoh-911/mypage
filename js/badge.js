@@ -1,22 +1,19 @@
 // The ID badge that hangs from the top on a strap: pull it, throw it, spin it. A click turns it over.
-// To add the photo: put a square picture at img/me.webp and set PHOTO to 'img/me.webp'.
 {
-const PHOTO = '';
 const { cam, isCalm } = window.STREET;
-const box = document.getElementById('badge'), card = box.querySelector('button'), strap = box.querySelectorAll(':scope > svg path');
-box.querySelector('.face').innerHTML = PHOTO ? `<img src="${PHOTO}" alt="" draggable="false">` : '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1 23 12H12Z" fill="#ff5b4d"/><path d="M12 1 1 12h11Z" fill="#ffb020"/><path d="M12 29 1 12h11Z" fill="#17b897"/><path d="M12 29 23 12H12Z" fill="#ffb020"/></svg>';
+const box = document.getElementById('badge'), card = box.querySelector('button'), clasp = box.querySelector('.clasp'), shade = box.querySelector('.shade'), strap = [document.getElementById('s0'), document.getElementById('s1')];
 
-let W, H, ax, L, w, h; // screen, where the strap is tied, its length, the card
+let W, H, ax, L, w, h, gap, hook; // screen, where the strap is tied, its length, the card, how far apart the two straps start, the metal clasp
 let x, y, vx = 0, vy = 0, a = 0, va = 0, r = 0, vr = 0; // the clip on top of the card, its lean, its turn (radians, degrees)
 let side = 0, hold = null, raf = 0, last = 0, spare = 0;
 const G = 2400, K = 190; // weight, and how springy the strap is
 const lim = (v, m) => Math.max(-m, Math.min(m, v));
 
 function fit() {
-  W = box.clientWidth; H = box.clientHeight; w = card.offsetWidth; h = card.offsetHeight;
+  W = box.clientWidth; H = box.clientHeight; w = card.offsetWidth / 2; h = card.offsetHeight / 2; // drawn at double size, so the print stays sharp
   const css = getComputedStyle(box), at = parseFloat(css.getPropertyValue('--at')) / 100;
   ax = W * (document.documentElement.dir === 'rtl' ? at : 1 - at);
-  L = parseFloat(css.getPropertyValue('--long'));
+  L = parseFloat(css.getPropertyValue('--long')); gap = parseFloat(css.getPropertyValue('--gap')); hook = w * .27;
 }
 function step(dt) {
   if (hold) {
@@ -44,11 +41,21 @@ function step(dt) {
 }
 function paint() {
   const up = isCalm() ? 0 : cam.h * (H * .5 + h); // walking down the street pulls it up and away
-  box.style.visibility = up > H * .5 + h - 2 ? 'hidden' : '';
-  card.style.transform = `translate(${x - w / 2}px,${y - up}px) rotate(${a}rad) perspective(700px) rotateX(${lim(-vy * .009, 22)}deg) rotateY(${r}deg)`;
+  const gone = up > H * .5 + h - 2;
+  if (gone && box.style.visibility) return; // out of sight: nothing to draw
+  box.style.visibility = gone ? 'hidden' : '';
+  // the clasp swings on the strap; the card hangs from the clasp and is the only part that turns
+  const swing = `translate(${x}px,${y - up}px) rotate(${a}rad)`, turn = r * Math.PI / 180;
+  clasp.style.transform = `${swing} translate(-50%,-6%)`;
+  card.style.transform = `${swing} translateY(${hook}px) perspective(${w * 5}px) rotateX(${lim(-vy * .009, 22)}deg) rotateY(${r}deg) scale(.5) translateX(-50%)`;
+  shade.style.transform = `${swing} translate(10px,${hook + 14}px) scaleX(${Math.max(.06, Math.abs(Math.cos(turn)))}) translateX(-50%)`;
+  card.style.setProperty('--dim-by', (Math.abs(Math.sin(turn)) * .42).toFixed(3));
+  card.style.setProperty('--shine', `${(38 + Math.sin(turn) * 95 + a * 70).toFixed(1)}%`);
   const slack = Math.max(0, L - Math.hypot(x - ax, y)), end = y - up;
-  const d = `M${ax} ${-20 - up}Q${(ax + x) / 2 + slack * .5 * Math.sign(x - ax || 1)} ${end / 2 - up / 2 + slack * .7} ${x} ${end + 2}`;
-  strap.forEach((p) => p.setAttribute('d', d));
+  strap.forEach((p, k) => {
+    const s = k ? 1 : -1, top = ax + s * gap, foot = x + s * 3;
+    p.setAttribute('d', `M${top} ${-24 - up}Q${(top + foot) / 2 + s * (2 + slack * .5)} ${(end - up) / 2 + slack * .6} ${foot} ${end + 3}`);
+  });
 }
 let lastUp = -1;
 function tick(ms) {

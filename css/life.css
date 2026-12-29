@@ -8,7 +8,6 @@
 .scene{--tx:0;--ty:0}
 .far{translate:calc(var(--tx)*14px) calc(var(--ty)*5px)}
 .sky{translate:calc(var(--tx)*8px) 0;inset-inline:-10px}
-.kite{translate:calc(var(--tx)*-26px) calc(var(--ty)*-16px)}
 .txt{translate:calc(var(--tx)*-7px) calc(var(--ty)*-4px)}
 .intro h1{translate:calc(var(--tx)*-9px) calc(var(--ty)*-5px)}
 .track .shell{transform-style:preserve-3d;transform-origin:50% 100%;transform:perspective(190cqw) rotateY(calc(var(--tx)*1.2deg))}
@@ -110,13 +109,12 @@
 /* the opening */
 .open{display:none}
 .opening .open{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#08080a;transition:background .7s}
-.opening .open svg{width:min(34vw,190px);overflow:visible;filter:drop-shadow(0 0 10px #ffb020aa);transition:transform .8s cubic-bezier(.5,0,.2,1)}
-.opening .open path{stroke-dasharray:1;stroke-dashoffset:1;animation:ink .8s .15s ease-in-out forwards}
-.opening .open path:nth-child(2){animation-delay:.75s;animation-duration:.4s}.opening .open path:nth-child(3){animation-delay:.95s;animation-duration:.4s}.opening .open path:nth-child(4){animation-delay:1.15s;animation-duration:.6s}
-@keyframes ink{to{stroke-dashoffset:0}}
+.opening .open b{font-size:min(10vw,120px);font-weight:700;line-height:1.36;white-space:nowrap;color:#fff3dc;text-shadow:0 0 .05em var(--acc),0 0 .2em var(--acc),0 0 .6em #ffb020aa;transition:transform .8s cubic-bezier(.5,0,.2,1),text-shadow .6s,color .6s;animation:neon 1.5s linear both}
+@keyframes neon{0%,14%,19%,33%,38%,41%{opacity:.07}15%,18%,34%,37%,42%,70%{opacity:1}73%{opacity:.5}76%,100%{opacity:1}}
+.opened .open b{color:var(--fg);text-shadow:none}
 .opening{overflow:hidden}
-.opened .open{background:#08080a00}.opened .open path{animation-duration:0s;animation-delay:0s}
-.opening .kite,.opening header,.opening .intro{opacity:0!important}
+.opened .open{background:#08080a00}
+.opening header,.opening .intro{opacity:0!important}
 .opened header,.opened .intro{opacity:1!important;transition:opacity .6s .25s}
 
 .calm :is(.life,.rain,.mirror,.open){display:none}.calm .track .shell{transform:none}
@@ -139,9 +137,9 @@
 /* the light version, for phones: the same street and lights, without the blurs, the 3D and the rain */
 .lite :is(.rain,.mirror){display:none}
 .lite .track .shell{transform:none;transform-style:flat}
-.lite :is(.far,.sky,.kite,.txt,.intro h1){translate:none}
+.lite :is(.far,.sky,.txt,.intro h1){translate:none}
 .lite .pool{filter:none;opacity:.35;animation:none!important}
-.lite .kite,.lite .emb,.lite .open svg{filter:none!important}
+.lite .emb{filter:none!important}
 .lite .stop:not(.here) .emb,.lite .stop:not(.here) .emb *{animation:none}
 .lite .lit .sign{text-shadow:0 0 2.4cqw var(--glow);animation:none}
 .lite .lit .sign::before{box-shadow:none}
@@ -168,38 +166,51 @@
 .show .lap{--u:calc(min(940px,100vw - 40px)/54);margin-inline:auto}
 .phones .phone{--u:calc(min(270px,42vw)/14.4)}.phones .phone:nth-child(2){margin-top:56px}
 
-/* the badge */
-.badge{--at:9;--long:128;position:absolute;inset:0;z-index:5;pointer-events:none}
-.badge>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
-.badge>svg path{stroke:#c47d00;stroke-width:15}.badge>svg path+path{stroke:var(--acc);stroke-width:11}
-.badge button{position:absolute;left:0;top:0;width:158px;height:232px;border:0;padding:0;background:none;color:#131316;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 0;transform-style:preserve-3d;font-size:158px}
+/* the badge: everything on it is measured in em, and 1em is the width of the card */
+.badge{--at:9;--long:112;--gap:62;--em:176px;position:absolute;inset:0;z-index:5;pointer-events:none}
+.straps{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+/* woven strap: dark edge, body, light along the middle, then the ribs of the weave */
+.straps use{stroke:#7a4a00;stroke-width:15.5}.straps use:nth-child(2){stroke:#e8990f;stroke-width:13.6}.straps use:nth-child(3){stroke:#ffc65c;stroke-width:5;opacity:.45}.straps use:nth-child(4){stroke:#3a2200;stroke-width:13.6;stroke-dasharray:.8 1.7;opacity:.3}
+.straps text{font:700 8px/1 Alexandria,sans-serif;letter-spacing:.5px;fill:#2b1a00;direction:ltr;text-anchor:start}
+.far-strap{filter:brightness(.66)}
+.badge button,.clasp,.shade{position:absolute;left:0;top:0;font-size:var(--em);transform-origin:0 0}
+.badge button{font-size:calc(var(--em)*2);width:1em;height:1.5em;border:0;padding:0;background:none;color:#131316;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform-style:preserve-3d}
 .held button{cursor:grabbing}
-.clip{position:absolute;left:50%;top:-.05em;width:.14em;height:.15em;margin-left:-.07em;border-radius:.03em;background:linear-gradient(90deg,#8e8e96,#f1f1f4 45%,#85858d);transform:translateZ(1px)}
-.front-side,.back-side{position:absolute;inset:.06em 0 0;border-radius:.09em;background:#f3f1ec;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 .08em .2em #0007}
-.back-side{transform:rotateY(180deg);justify-content:center;gap:.12em;background:#17171b;color:#f3f1ec;box-shadow:inset 0 0 0 1px #ffffff2e}
-.back-side svg{width:.36em}
-.hole{width:.24em;height:.045em;border-radius:1em;background:#0d0d10;margin-top:.07em}
-.face{width:.54em;height:.54em;margin-top:.06em;border-radius:.07em;overflow:hidden;background:#17171b;display:grid;place-items:center}
-.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}.face svg{width:.24em}
-.badge b{font-size:.106em;font-weight:700;line-height:1.3;margin-top:.5em}
-.badge em{font-style:normal;font-weight:600;font-size:.064em;line-height:1.35;margin-top:.25em;color:#a35f00}
-.badge small{font-size:.06em;font-weight:400;line-height:1.45;padding-inline:1.2em;margin-top:.3em}
-.back-side small{font-size:.08em}
+.clasp{width:.23em;height:.368em;overflow:visible;filter:drop-shadow(0 .01em .012em #0009)}
+.shade{width:1em;height:1.5em;border-radius:.08em;background:#0005;box-shadow:0 0 .16em .05em #0007}
+.edge,.front-side,.back-side{position:absolute;inset:0;border-radius:.065em;overflow:hidden;
+ --slot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 264' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0h176v264H0zM73 9h30a5 5 0 0 1 0 10H73a5 5 0 0 1 0-10z'/%3E%3C/svg%3E");-webkit-mask:var(--slot) 0 0/100% 100%;mask:var(--slot) 0 0/100% 100%}
+.edge{background:#b9b6ac;transform:translateZ(1.2px)}.edge:nth-child(2){transform:none;background:#8f8c83}.edge:nth-child(3){transform:translateZ(-1.2px)}
+.front-side,.back-side{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(170deg,#fdfcfa,#ebe8e0);transform:translateZ(2px)}
+.back-side{transform:rotateY(180deg) translateZ(2px);justify-content:center;gap:.05em;background:linear-gradient(170deg,#26262c,#131316);color:#f3f1ec}
+.front-side::before,.back-side::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff8c,inset 0 -2px 3px #0003;background:#000;background:rgb(0 0 0/var(--dim-by,0))}
+/* the laminate catches the light, and the shine slides as the card turns */
+.front-side::after,.back-side::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(112deg,#fff0 38%,#ffffff24 43%,#ffffff70 49%,#ffffff24 53%,#fff0 60%) var(--shine,30%) 0/320% 100% no-repeat}
+.front-side img{width:.66em;height:.76em;object-fit:cover;object-position:50% 20%;margin-top:.155em;border-radius:.03em;box-shadow:0 0 0 1px #0002}
+.badge b{font-size:.112em;font-weight:700;line-height:1.3;margin-top:.45em}
+.badge em{font-style:normal;font-weight:500;font-size:.07em;line-height:1.4;margin-top:.1em}
+[dir=ltr] .badge em{font-size:.064em}
+.badge small{font-size:.056em;font-weight:400;line-height:1.5;color:#5c5a55}
+.badge strong{margin-top:auto;align-self:stretch;font-size:.062em;font-weight:600;line-height:1;padding:.85em 0 .95em;background:#17171b;color:#ffb020}
+.back-side img{width:.62em;height:.62em;border-radius:.03em}.back-side small{color:#d5d2ca}
 .opening .badge{opacity:0}.opened .badge{opacity:1}
 header{background:var(--bg2);border-color:var(--line)} /* the strap comes out from under it */
 .intro h1{font-size:min(8.2vw,20svh)!important;white-space:nowrap}
 [dir=rtl] .intro h1{font-size:min(10.6vw,20svh)!important}
 .board .bld{--b:min(46vw,74svh,700px)}
 @media(max-aspect-ratio:1/1){
- .badge{--at:50;--long:82}.badge button{width:116px;height:170px;font-size:116px}
- .intro{inset-block-start:280px!important}
+ .badge{--at:50;--long:92;--gap:54;--em:114px}
+ .straps use{stroke-width:11.5}.straps use:nth-child(2),.straps use:nth-child(4){stroke-width:10}.straps text{font-size:6.500px}
+ .intro{inset-block-start:318px!important}
  [dir] .intro h1{font-size:11.2vw!important;white-space:nowrap;line-height:1.2!important}
  [dir][dir=rtl] .intro h1{font-size:13vw!important;padding-bottom:.1em!important}
  .intro h1 b{display:inline!important}
  .board .bld{--b:min(92vw,50svh)}
 }
 @media(max-aspect-ratio:1/1) and (max-height:700px){
- .badge{--long:66}.badge button{width:86px;height:126px;font-size:86px}
- .intro{inset-block-start:206px!important}.intro p{font-size:14px;line-height:1.55;margin-top:4px}#power{margin-top:10px;min-height:44px}
+ .badge{--long:80;--gap:44;--em:74px}
+ .intro{inset-block-start:228px!important}.intro p{font-size:14px;line-height:1.55;margin-top:4px}#power{margin-top:10px;min-height:44px}
  .board .bld{--b:min(92vw,40svh)}.board .emb{display:none}
 }
+[data-theme=light] .shade{background:#0002;box-shadow:0 0 .16em .04em #0003}
+.opening .intro h1{visibility:hidden}
