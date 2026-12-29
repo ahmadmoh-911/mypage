@@ -1,5 +1,7 @@
-@font-face{font-family:Readex;src:url(../fonts/readex-pro-arabic-wght-normal.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Readex;src:url(../fonts/readex-pro-latin-wght-normal.woff2) format("woff2");font-weight:160 700;font-display:swap}
+@font-face{font-family:Alexandria;src:url(../fonts/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Alexandria;src:url(../fonts/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Second;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Second;src:url(../fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Lalezar;src:url(../fonts/lalezar-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Rakkas;src:url(../fonts/rakkas-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -12,13 +14,13 @@
 :root{--ink:#2a1d57;--night:#1d1647;--plum:#3b2a72;--lamp:#ffd166;--red:#e8505b;--peach:#ffd3bd;--b:min(50vw,88svh,800px);--road:clamp(64px,11svh,110px);--pitch:92vw;--n:0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:#fff;font:17px/1.75 Readex,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.75 Alexandria,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
-h1,h2{font-family:Lalezar,Readex,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:Lalezar,Alexandria,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 .skip{position:fixed;inset-block-start:-80px;inset-inline-start:16px;z-index:30;background:#fff;color:var(--ink);padding:8px 16px;border-radius:8px}
 .skip:focus{inset-block-start:12px}

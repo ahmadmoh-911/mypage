@@ -5,7 +5,13 @@ const params = new URLSearchParams(location.search);
 let saved = null;
 try { saved = localStorage.getItem('lang'); } catch { /* storage blocked: use the browser language */ }
 let L = (params.get('lang') || saved || (navigator.language || 'ar')).startsWith('ar') ? 0 : 1;
+let theme = params.get('theme');
+try { theme = theme || localStorage.getItem('theme'); } catch { /* storage blocked: start at night */ }
+root.dataset.theme = theme = theme === 'light' ? 'light' : 'dark';
 const t = (v) => (Array.isArray(v) ? v[L] : v);
+// headings speak in two voices: the last word is in the second typeface
+const two = (s) => { const w = s.split(' '), z = w.pop(); return `<b>${w.join(' ')}</b> <i>${z}</i>`; };
+const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.500 2H10v6.500" fill="none" stroke="currentColor" stroke-width="1.800"/></svg>';
 
 /* ---------- drawings ---------- */
 const ROOFS = {
@@ -29,10 +35,10 @@ function shop(p, i) {
   return `<article class="stop ${p.id === 'map' ? 'board' : ''}" style="--i:${i};--c:${p.color};--wall:${p.wall}">
     ${lamp}
     <div class="bld"><div class="shell">${roof(p.roof)}<div class="upper">${uppers(i)}</div>
-      <div class="sign" style="font-family:'${p.font}',Readex">${t(p.sign)}</div>${p.id === 'map' ? '<div style="height:5cqw"></div>' : '<div class="awn"></div>'}
+      <div class="sign" style="font-family:'${p.font}',Alexandria">${t(p.sign)}</div>${p.id === 'map' ? '<div style="height:5cqw"></div>' : '<div class="awn"></div>'}
       <div class="front"><${a} class="win">${win}</${z}>${door}</div></div><div class="pool"></div></div>
-    <div class="txt"><h2>${t(p.title)}</h2><p class="who">${t(p.who)}</p><p class="what">${t(p.text)}</p><p class="tech" dir="ltr" style="text-align:${L ? 'left' : 'right'}">${p.tech}</p>
-      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}</a>` : ''}</div>
+    <div class="txt"><p class="num"><b dir="ltr">${i + 1} / ${PROJECTS.length}</b>${t(p.who)}</p><h2>${t(p.title)}</h2><p class="what">${t(p.text)}</p><p class="tech">${p.tech.split(', ').map((x) => `<span dir="ltr">${x}</span>`).join('')}</p>
+      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">${t(p.open)}${ARROW}</a>` : ''}</div>
   </article>`;
 }
 
@@ -55,6 +61,9 @@ function render() {
   root.dir = L ? 'ltr' : 'rtl';
   document.title = L ? 'Ahmed El-Masri | Portfolio' : 'أحمد المصري | أعمالي';
   document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(TEXT[e.dataset.t]); });
+  document.querySelectorAll('[data-two]').forEach((e) => { e.innerHTML = two(t(TEXT[e.dataset.two])); });
+  $('band').innerHTML = BAND.map((row) => `<div>${[...row, ...row, ...row].map((w) => `<span>${t(w)}</span>`).join('')}</div>`).join('');
+  $('theme').setAttribute('aria-label', t(TEXT.theme[theme]));
   $('lang').textContent = L ? 'العربية' : 'English';
   $('lang').lang = L ? 'ar' : 'en';
   $('track').innerHTML = PROJECTS.map(shop).join('');
@@ -77,7 +86,7 @@ const seen = new Set([0]);
 function power(on) {
   allOn = on;
   $('power').setAttribute('aria-pressed', on);
-  $('power').querySelector('span').textContent = t(on ? TEXT.powerOff : TEXT.powerOn);
+  $('power').querySelector('span').textContent = t((on ? TEXT.powerOff : TEXT.powerOn)[theme]);
   [...$('track').children].forEach((s, i) => setTimeout(() => s.classList.toggle('lit', allOn || calm || seen.has(i)), on ? i * 130 : 0));
 }
 
@@ -123,7 +132,7 @@ function draw() {
     intro.style.visibility = h > .55 ? 'hidden' : '';
     const drift = cur * 1.7, k = $('kite');
     const tall = vw < vh; // beside the text on wide screens, gone behind it on phones
-    k.style.transform = `translate(${dir * (Math.sin(drift) * vw * .012 + (tall ? 0 : h * vw * .325))}px,${Math.cos(drift * 1.3) * vh * .03 - h * vh * (tall ? .1 : .36)}px) rotate(${Math.sin(drift * 1.6) * 14 + (target - cur) * 40}deg)`;
+    k.style.transform = `translate(${dir * (Math.sin(drift) * vw * .012 + (tall ? 0 : h * vw * .325))}px,${Math.cos(drift * 1.3) * vh * .03 - h * vh * (tall ? .1 : .29)}px) rotate(${Math.sin(drift * 1.6) * 14 + (target - cur) * 40}deg)`;
     k.style.opacity = tall ? 1 - h * 1.6 : 1;
     const here = h > .8 ? Math.round(cam) : -1;
     [...track.children].forEach((e, j) => {
@@ -142,6 +151,7 @@ function draw() {
 }
 function ask() { if (!raf) raf = requestAnimationFrame(draw); }
 addEventListener('scroll', () => {
+  $('top').classList.toggle('on', scrollY > innerHeight * .6);
   $('top').classList.toggle('solid', calm ? scrollY > 40 : scrollY > street.offsetTop + street.offsetHeight - innerHeight);
   last = -1; ask();
 }, { passive: true });
@@ -185,6 +195,31 @@ big.addEventListener('click', () => big.close());
 /* ---------- the empty shop opens its shutter when you reach it ---------- */
 const opener = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) $('empty').classList.add('lit'); }), { threshold: .6 });
 opener.observe($('empty'));
+
+/* ---------- day and night ---------- */
+$('theme').addEventListener('click', () => {
+  const box = $('theme').getBoundingClientRect();
+  root.style.setProperty('--sx', `${box.x + box.width / 2}px`);
+  root.style.setProperty('--sy', `${box.y + box.height / 2}px`);
+  const flip = () => {
+    root.dataset.theme = theme = theme === 'light' ? 'dark' : 'light';
+    $('theme').setAttribute('aria-label', t(TEXT.theme[theme]));
+    power(allOn);
+  };
+  try { localStorage.setItem('theme', theme === 'light' ? 'dark' : 'light'); } catch { /* not remembered, still switched */ }
+  if (document.startViewTransition && !calm) document.startViewTransition(flip); else flip();
+});
+
+/* ---------- the moving words follow the scroll ---------- */
+const band = $('band');
+function slideBand() {
+  if (calm) return;
+  const box = band.getBoundingClientRect();
+  if (box.bottom < 0 || box.top > innerHeight) return;
+  const p = (innerHeight - box.top) / (innerHeight + box.height), dir = L ? -1 : 1;
+  [...band.children].forEach((row, k) => { row.style.transform = `translateX(${dir * (k ? 1 - p : p) * vw * .6}px)`; });
+}
+addEventListener('scroll', slideBand, { passive: true });
 
 skyline();
 render();

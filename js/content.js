@@ -8,8 +8,9 @@ const TEXT = {
   navAbout: ['عنّي', 'About'],
   navContact: ['تواصل', 'Contact'],
   lead: ['ببني تطبيقات ومواقع لناس من حواليّ: صيدلية، محل، مدرسة، ومؤسسة. انزل وامشِ معي بالشارع.', 'I build apps and websites for people around me: a pharmacy, a shop, a school, a foundation. Scroll to walk down the street.'],
-  powerOn: ['ولّع الشارع', 'Light up the street'],
-  powerOff: ['طفّي الشارع', 'Lights off'],
+  powerOn: { dark: ['ولّع الشارع', 'Light up the street'], light: ['افتح المحلات', 'Open the shops'] },
+  powerOff: { dark: ['طفّي الشارع', 'Lights off'], light: ['سكّر المحلات', 'Close the shops'] },
+  theme: { dark: ['حوّل لنهار', 'Switch to day'], light: ['حوّل لليل', 'Switch to night'] },
   postersTitle: ['حيطة جمرة', 'The Jamra wall'],
   postersText: ['بوسترات من حملة «كذبة التسويق الرقمي» اللي اشتغلناها بفريق جمرة. اكبس على أي بوستر لتكبّره.', 'Posters from “The Digital Marketing Lie”, a campaign we made as the Jamra team. Tap a poster to enlarge it.'],
   poster: ['بوستر', 'Poster'],
@@ -83,4 +84,10 @@ const TOOLS = [
   [['بيانات وسيرفرات', 'Data and servers'], 'Supabase, PostgreSQL, IndexedDB, Node.js, Cloudflare Workers'],
   [['موبايل', 'Mobile'], 'PWA, Capacitor, Kotlin, Android'],
   [['كمان', 'Also'], ['Python، Git، GitHub Actions، وأدوات الذكاء الاصطناعي', 'Python, Git, GitHub Actions and AI tools']],
+];
+
+// The big words that slide past between the street and the posters, one list per row.
+const BAND = [
+  [['تطبيقات', 'Apps'], ['مواقع', 'Websites'], ['متاجر', 'Stores'], ['أنظمة بيع', 'Point of sale']],
+  [['بدون نت', 'Works offline'], ['تصميم', 'Design'], ['أندرويد', 'Android'], ['لوحات تحكم', 'Dashboards']],
 ];

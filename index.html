@@ -11,15 +11,16 @@
 <meta property="og:image" content="https://ahmadmoh-911.github.io/mypage/img/share.jpg">
 <meta property="og:url" content="https://ahmadmoh-911.github.io/mypage/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3b2a72">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b2a72'/%3E%3Cpath d='M16 4 26 14 16 28 6 14Z' fill='%23ffd166'/%3E%3Cpath d='M16 4v24M6 14h20' stroke='%23e8505b' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d10'/%3E%3Cpath d='M16 4 26 14H16Z' fill='%23ff5b4d'/%3E%3Cpath d='M16 4 6 14h10ZM16 28 26 14H16Z' fill='%23ffb020'/%3E%3Cpath d='M16 28 6 14h10Z' fill='%2317b897'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body>
 <a class="skip" href="#about" data-t="skip">تخطَّ الشارع إلى «عنّي»</a>
 <header id="top">
-  <a class="logo" href="#street" data-t="name">أحمد المصري</a>
+  <a class="logo" href="#street"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1 23 12H12Z" fill="#ff5b4d"/><path d="M12 1 1 12h11Z" fill="#ffb020"/><path d="M12 29 1 12h11Z" fill="#17b897"/><path d="M12 29 23 12H12Z" fill="#ffb020"/></svg><span data-t="name">أحمد المصري</span></a>
   <nav>
     <a href="#street" data-go="1" data-t="navWork">المشاريع</a>
     <a href="#posters" data-t="navDesign">التصاميم</a>
@@ -27,6 +28,7 @@
     <a href="#contact" data-t="navContact">تواصل</a>
   </nav>
   <button id="lang" type="button" lang="en">English</button>
+  <button id="theme" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
 
 <main>
@@ -40,7 +42,7 @@
       <path d="M60 4v94M16 44h88" stroke="#2a1d57" stroke-width="2"/>
     </svg>
     <div class="intro" id="intro">
-      <h1 data-t="name">أحمد المصري</h1>
+      <h1 data-two="name">أحمد المصري</h1>
       <p data-t="lead"></p>
       <button id="power" type="button" aria-pressed="false"><i></i><span data-t="powerOn"></span></button>
     </div>
@@ -50,9 +52,11 @@
   </div>
 </section>
 
+<div class="band" id="band" aria-hidden="true"></div>
+
 <section id="posters">
   <div class="wrap head">
-    <h2 data-t="postersTitle"></h2>
+    <h2 data-two="postersTitle"></h2>
     <p data-t="postersText"></p>
     <div class="arrows"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
   </div>
@@ -61,7 +65,7 @@
 
 <section id="about">
   <div class="wrap">
-    <h2 data-t="aboutTitle"></h2>
+    <h2 data-two="aboutTitle"></h2>
     <div class="cols">
       <div class="story" id="story"></div>
       <dl id="facts"></dl>
@@ -74,7 +78,7 @@
 <section id="contact">
   <div class="wrap">
     <div class="say">
-      <h2 data-t="contactTitle"></h2>
+      <h2 data-two="contactTitle"></h2>
       <p data-t="contactText"></p>
       <div class="cta">
         <a class="btn" href="https://wa.me/972598191325" data-t="whatsapp"></a>
@@ -90,6 +94,7 @@
     <div class="empty" id="empty"></div>
   </div>
   <footer class="wrap"><span>© 2026 <span data-t="name"></span></span><span data-t="note"></span></footer>
+  <div class="sig" data-t="name" aria-hidden="true"></div>
 </section>
 </main>
 
